@@ -19,7 +19,7 @@ function NSTForm() {
 
   // Opciones para los desplegables
   const applicationOptions = ['App 1', 'App 2', 'App 3'];
-  const facilityOptions = ['Facility 1', 'Facility 2', 'Facility 3'];
+  const facilityOptions = ['BCN-1', 'BCN-2', 'MDR-1', 'MDR-2'];
   const gpsiOptions = ['GPSI 1', 'GPSI 2', 'GPSI 3'];
   const sliceOptions = ['Slice 1', 'Slice 2', 'Slice 3'];
 
@@ -61,43 +61,47 @@ function NSTForm() {
   };
 
   return (
-    <div className="w-full max-w-md mx-auto bg-white rounded-lg border border-gray-200 shadow-md p-6">
+    <div className="w-full max-w-3xl mx-auto bg-white rounded-lg border border-gray-200 shadow-md p-6">
       <h2 className="text-2xl font-bold mb-4 text-center">{id ? 'Edit NST' : 'Create NST'}</h2>
       <p className="text-gray-500 text-center mb-6">Fill in the details to create a new NST.</p>
       <form onSubmit={handleSubmit}>
 
-        {/* Campo Name */}
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
-            NST Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            value={nst.name}
-            onChange={handleChange}
-            className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-            placeholder="Enter NST name"
-          />
+        {/* Agrupa NST Name y Trial ID en un contenedor con flex */}
+        <div className="flex space-x-4 mb-4">
+          {/* Campo Name */}
+          <div className="w-1/2">
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
+              NST Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              value={nst.name}
+              onChange={handleChange}
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+              placeholder="Enter NST name"
+            />
+          </div>
+
+          {/* Campo Trial ID */}
+          <div className="w-1/2">
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="trialId">
+              Trial ID
+            </label>
+            <input
+              id="trialId"
+              name="trialId"
+              type="text"
+              value={nst.trialId}
+              onChange={handleChange}
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
+              placeholder="Enter Trial ID"
+              disabled
+            />
+          </div>
         </div>
 
-        {/* Campo Trial ID */}
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="trialId">
-            Trial ID
-          </label>
-          <input
-            id="trialId"
-            name="trialId"
-            type="text"
-            value={nst.trialId}
-            onChange={handleChange}
-            className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
-            placeholder="Enter Trial ID"
-            disabled
-          />
-        </div>
 
         {/* Campo Application */}
         <div className="mb-4">
@@ -158,37 +162,41 @@ function NSTForm() {
           />
         </div>
 
-        {/* Campo Start Date */}
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
-            Start Date
-          </label>
-          <input
-            id="startDate"
-            name="startDate"
-            type="date"
-            value={nst.startDate}
-            onChange={handleChange}
-            className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
-            disabled
-          />
+        {/* Agrupa Start Date y End Date en un contenedor con flex */}
+        <div className="flex space-x-4 mb-4">
+          {/* Campo Start Date */}
+          <div className="w-1/2">
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
+              Start Date
+            </label>
+            <input
+              id="startDate"
+              name="startDate"
+              type="date"
+              value={nst.startDate}
+              onChange={handleChange}
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
+              disabled
+            />
+          </div>
+
+          {/* Campo End Date */}
+          <div className="w-1/2">
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
+              End Date
+            </label>
+            <input
+              id="endDate"
+              name="endDate"
+              type="date"
+              value={nst.endDate}
+              onChange={handleChange}
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
+              disabled
+            />
+          </div>
         </div>
 
-        {/* Campo End Date */}
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
-            End Date
-          </label>
-          <input
-            id="endDate"
-            name="endDate"
-            type="date"
-            value={nst.endDate}
-            onChange={handleChange}
-            className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
-            disabled
-          />
-        </div>
 
         {/* Campo GPSI */}
         <div className="mb-4">
