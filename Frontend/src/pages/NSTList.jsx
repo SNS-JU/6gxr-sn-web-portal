@@ -43,8 +43,11 @@ function NSTList() {
             <th className="px-4 py-2">#</th>
             <th className="px-4 py-2">NST Name</th>
             <th className="px-4 py-2">Trial ID</th>
+            <th className="px-4 py-2">Application</th>
             <th className="px-4 py-2">Node</th>
             <th className="px-4 py-2">Facility</th>
+            <th className="px-4 py-2">GPSI</th>
+            <th className="px-4 py-2">Slice</th>
             <th className="px-4 py-2">Start Time</th>
             <th className="px-4 py-2">End Time</th>
             <th className="px-4 py-2">Status</th>
@@ -57,8 +60,11 @@ function NSTList() {
               <td className="px-4 py-2">{index + 1}</td>
               <td className="px-4 py-2">{nst.name}</td>
               <td className="px-4 py-2">{nst.trialId}</td>
+              <td className="px-4 py-2">{nst.application}</td>
               <td className="px-4 py-2">{nst.node}</td>
               <td className="px-4 py-2">{nst.targetFacility}</td>
+              <td className="px-4 py-2">{nst.gpsi}</td>
+              <td className="px-4 py-2">{nst.slice}</td>
               <td className="px-4 py-2">{nst.startDate}</td>
               <td className="px-4 py-2">{nst.endDate}</td>
               <td className="px-4 py-2">{nst.status}</td>
