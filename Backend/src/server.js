@@ -2,10 +2,12 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const fs = require('fs');
 const path = require('path');
+const cors = require('cors');
 
 const app = express();
 const PORT = 5000;
 
+app.use(cors()); // Habilita CORS para todas las rutas
 app.use(bodyParser.json());
 
 const nstDataPath = path.join(__dirname, '../data/nstData.json');
