@@ -83,7 +83,7 @@ function NSTList() {
       </table>
 
       <div className="mt-4 w-1/2">
-        <Link to="/nst/create" className="bg-blue-500 text-white px-4 py-2 rounded-md w-1/2">
+        <Link to="/nst/create" className="w-full bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
           Create new NST
         </Link>
       </div>
