@@ -240,7 +240,7 @@ function NSTForm() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="bg-indigo-500 text-white font-bold py-2 px-4 rounded hover:bg-indigo-600"
+            className=" bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded"
           >
             {id ? 'Update NST' : 'Create NST'}
           </button>
