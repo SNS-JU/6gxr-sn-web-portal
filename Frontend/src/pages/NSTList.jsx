@@ -1,14 +1,38 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 function NSTList() {
-  // Ejemplo de datos
-  const nsts = [
-    { id: 1, name: 'exp11', trial: 7, facility: 'BCN', status: 'Running', start: 'Sep 16 10:00', end: 'Sep 16 13:32' },
-    { id: 2, name: 'exp12', trial: 7, facility: 'BCN', status: 'Pending', start: 'Sep 16 10:00', end: 'Sep 16 13:32' },
-    { id: 3, name: 'exp13', trial: 7, facility: 'South', status: 'Stopped', start: 'Sep 16 10:00', end: 'Sep 16 13:32' },
-    { id: 4, name: 'exp15', trial: 7, facility: 'South', status: 'In Draft', start: 'Sep 16 10:00', end: 'Sep 16 13:32' },
-  ];
+  const [nsts, setNsts] = useState([]);
+
+  useEffect(() => {
+    const fetchNSTData = async () => {
+      const response = await fetch('http://localhost:5000/api/nst');
+      const data = await response.json();
+      setNsts(data);
+    };
+
+    fetchNSTData();
+  }, []);
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm('Are you sure you want to delete this NST?');
+    if (confirmDelete) {
+      try {
+        const response = await fetch(`http://localhost:5000/api/nst/${id}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          // Filtrar el NST eliminado de la lista
+          setNsts(nsts.filter((nst) => nst.id !== id));
+        } else {
+          console.error('Error deleting NST:', response.statusText);
+        }
+      } catch (error) {
+        console.error('Error deleting NST:', error);
+      }
+    }
+  };
 
   return (
     <div className="w-full">
@@ -31,26 +55,27 @@ function NSTList() {
             <tr key={nst.id} className="border-b text-center">
               <td className="px-4 py-2">{index + 1}</td>
               <td className="px-4 py-2">{nst.name}</td>
-              <td className="px-4 py-2">{nst.trial}</td>
-              <td className="px-4 py-2">{nst.facility}</td>
+              <td className="px-4 py-2">{nst.trialId}</td>
+              <td className="px-4 py-2">{nst.targetFacility}</td>
               <td className="px-4 py-2">{nst.status}</td>
-              <td className="px-4 py-2">{nst.start}</td>
-              <td className="px-4 py-2">{nst.end}</td>
+              <td className="px-4 py-2">{nst.startDate}</td>
+              <td className="px-4 py-2">{nst.endDate}</td>
               <td className="px-4 py-2 space-x-2">
-                {/* Aquí irán las acciones play/pause/stop, editar y eliminar */}
-                <button className="text-green-500">Play</button>
-                <button className="text-yellow-500">Pause</button>
-                <button className="text-red-500">Stop</button>
                 <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">Edit</Link>
-                <button className="text-red-500">Delete</button>
+                <button
+                  className="text-red-500"
+                  onClick={() => handleDelete(nst.id)}
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <div className="mt-4">
-        <Link to="/nst/create" className="bg-blue-500 text-white px-4 py-2 rounded-md">
+      <div className="mt-4 w-1/2">
+        <Link to="/nst/create" className="bg-blue-500 text-white px-4 py-2 rounded-md w-1/2">
           Create new NST
         </Link>
       </div>

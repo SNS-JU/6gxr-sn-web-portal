@@ -1,119 +1,121 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
-// Mock de los datos para ejemplo
-const mockNSTData = [
-  { id: 1, name: 'exp11', trialId: 'Trial-1', application: 'app1', targetFacility: 'Facility-1', startDate: '2024-10-01', endDate: '2024-10-10' },
-  { id: 2, name: 'exp12', trialId: 'Trial-2', application: 'app2', targetFacility: 'Facility-2', startDate: '2024-10-05', endDate: '2024-10-15' },
-];
-
-function NSTForm() {
-  const { id } = useParams(); // Obtener el ID de la URL si está en modo edición
-  const navigate = useNavigate();
-  
-  // Estado inicial del NST
-  const [nst, setNst] = useState({
+const NSTForm = () => {
+  const { id } = useParams(); // Para obtener el ID del NST si existe
+  const [formData, setFormData] = useState({
     name: '',
     trialId: '',
-    application: '',
     targetFacility: '',
+    status: '',
     startDate: '',
     endDate: '',
   });
+  const navigate = useNavigate();
 
-  // Si estamos en modo edición, llenamos el formulario con los datos existentes
   useEffect(() => {
     if (id) {
-      const existingNST = mockNSTData.find(nst => nst.id === parseInt(id));
-      if (existingNST) {
-        setNst(existingNST);
-      }
+      // Si hay un ID, cargar los datos del NST
+      const fetchNST = async () => {
+        const response = await fetch(`http://localhost:5000/api/nst/${id}`);
+        const data = await response.json();
+        setFormData(data);
+      };
+
+      fetchNST();
     }
   }, [id]);
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Aquí se enviarán los datos del formulario para crear o actualizar el NST
-    if (id) {
-      console.log('Editando NST:', nst);
-    } else {
-      console.log('Creando nuevo NST:', nst);
+    try {
+      const method = id ? 'PUT' : 'POST';
+      const url = id ? `http://localhost:5000/api/nst/${id}` : 'http://localhost:5000/api/nst';
+      const response = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        navigate('/nst'); // Redirigir a la lista de NST
+      } else {
+        console.error('Error saving NST:', response.statusText);
+      }
+    } catch (error) {
+      console.error('Error saving NST:', error);
     }
-    // Redirigir al listado de NST después de guardar los cambios
-    navigate('/nst');
   };
 
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-4">{id ? `Edit NST ${id}` : 'Create New NST'}</h1>
+    <div className="w-full">
+      <h2 className="text-2xl font-bold mb-4">{id ? 'Edit NST' : 'Create NST'}</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="form-control">
-          <label className="label">Name</label>
-          <input
-            type="text"
-            value={nst.name}
-            onChange={(e) => setNst({ ...nst, name: e.target.value })}
-            className="input input-bordered"
-            required
-          />
-        </div>
-        <div className="form-control">
-          <label className="label">Trial ID</label>
-          <input
-            type="text"
-            value={nst.trialId}
-            onChange={(e) => setNst({ ...nst, trialId: e.target.value })}
-            className="input input-bordered"
-            required
-          />
-        </div>
-        <div className="form-control">
-          <label className="label">Application</label>
-          <input
-            type="text"
-            value={nst.application}
-            onChange={(e) => setNst({ ...nst, application: e.target.value })}
-            className="input input-bordered"
-            required
-          />
-        </div>
-        <div className="form-control">
-          <label className="label">Target Facility</label>
-          <input
-            type="text"
-            value={nst.targetFacility}
-            onChange={(e) => setNst({ ...nst, targetFacility: e.target.value })}
-            className="input input-bordered"
-            required
-          />
-        </div>
-        <div className="form-control">
-          <label className="label">Start Date</label>
-          <input
-            type="date"
-            value={nst.startDate}
-            onChange={(e) => setNst({ ...nst, startDate: e.target.value })}
-            className="input input-bordered"
-            required
-          />
-        </div>
-        <div className="form-control">
-          <label className="label">End Date</label>
-          <input
-            type="date"
-            value={nst.endDate}
-            onChange={(e) => setNst({ ...nst, endDate: e.target.value })}
-            className="input input-bordered"
-            required
-          />
-        </div>
-        <div className="flex space-x-4">
-          <button type="submit" className="btn btn-primary">{id ? 'Save Changes' : 'Create NST'}</button>
-          <button type="button" className="btn btn-secondary" onClick={() => navigate('/nst')}>Cancel</button>
-        </div>
+        <input
+          type="text"
+          name="name"
+          placeholder="NST Name"
+          value={formData.name}
+          onChange={handleChange}
+          className="border border-gray-300 rounded p-2 w-full"
+          required
+        />
+        <input
+          type="text"
+          name="trialId"
+          placeholder="Trial ID"
+          value={formData.trialId}
+          onChange={handleChange}
+          className="border border-gray-300 rounded p-2 w-full"
+          required
+        />
+        <input
+          type="text"
+          name="targetFacility"
+          placeholder="Target Facility"
+          value={formData.targetFacility}
+          onChange={handleChange}
+          className="border border-gray-300 rounded p-2 w-full"
+          required
+        />
+        <input
+          type="text"
+          name="status"
+          placeholder="Status"
+          value={formData.status}
+          onChange={handleChange}
+          className="border border-gray-300 rounded p-2 w-full"
+          required
+        />
+        <input
+          type="datetime-local"
+          name="startDate"
+          value={formData.startDate}
+          onChange={handleChange}
+          className="border border-gray-300 rounded p-2 w-full"
+          required
+        />
+        <input
+          type="datetime-local"
+          name="endDate"
+          value={formData.endDate}
+          onChange={handleChange}
+          className="border border-gray-300 rounded p-2 w-full"
+          required
+        />
+        <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded">
+          {id ? 'Update NST' : 'Create NST'}
+        </button>
       </form>
     </div>
   );
-}
+};
 
 export default NSTForm;

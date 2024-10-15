@@ -15,7 +15,6 @@ function App() {
         {/* Contenido principal */}
         <div className="flex-grow p-6">
           <Routes>
-            {/* Rutas definidas para las páginas */}
             <Route path="/" element={<Dashboard />} />
             <Route path="/nst" element={<NSTList />} />
             <Route path="/nst/create" element={<NSTForm />} /> {/* Para crear un nuevo NST */}
