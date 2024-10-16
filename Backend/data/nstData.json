@@ -141,5 +141,18 @@
     "endDate": "10/17/2024 10:56 AM",
     "status": "In draft",
     "id": "12"
+  },
+  {
+    "name": "Iker",
+    "trialId": "Trial-8414",
+    "application": "App 1",
+    "node": "South",
+    "targetFacility": "BCN-1",
+    "gpsi": "GPSI 1",
+    "slice": "Slice 1",
+    "startDate": "16/10/2024 11:16 AM",
+    "endDate": "17/10/2024 11:16 AM",
+    "status": "In draft",
+    "id": "14"
   }
 ]

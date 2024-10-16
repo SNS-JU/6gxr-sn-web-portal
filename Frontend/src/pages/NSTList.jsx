@@ -61,9 +61,9 @@ function NSTList() {
       case 'Running':
         return (
           <>
-            <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
+{/*             <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
               <PencilIcon className="h-5 w-5" />
-            </Link>
+            </Link> */}
             <button className="text-yellow-500" onClick={() => handlePause(nst.id)}>
               <PauseIcon className="h-5 w-5" />
             </button>
@@ -78,9 +78,9 @@ function NSTList() {
       case 'Pending':
         return (
           <>
-            <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
+{/*             <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
               <PencilIcon className="h-5 w-5" />
-            </Link>
+            </Link> */}
             <button className="text-gray-500" onClick={() => handleCancel(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
@@ -153,7 +153,7 @@ function NSTList() {
               <td className="px-4 py-2">{nst.startDate}</td>
               <td className="px-4 py-2">{nst.endDate}</td>
               <td className="px-4 py-2">{nst.status}</td>
-              <td className="px-4 py-2 flex justify-between items-center space-x-4">
+              <td className="px-4 py-2 flex justify-end items-center space-x-4">
                 {renderIconsByStatus(nst)}
               </td>
             </tr>
