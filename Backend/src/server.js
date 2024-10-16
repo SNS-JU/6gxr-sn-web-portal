@@ -37,6 +37,27 @@ const generateNewId = (nsts) => {
     return `${maxId + 1}`;
 };
 
+app.get('/api/trial', async (req, res) => {
+    try {
+        // Función para generar un ID aleatorio
+        const generateTrialId = () => {
+            const randomNumber = Math.floor(1000 + Math.random() * 9000); // Genera un número entre 1000 y 9999
+            return `Trial-${randomNumber}`; // Devuelve el ID en el formato deseado
+        };
+
+        const trialData = {
+            trialId: generateTrialId(), // Genera un ID de prueba aleatorio
+            startTime: new Date().toISOString(), // Establece la hora de inicio
+            endTime: new Date(Date.now() + 86400000).toISOString(), // Establece la hora de fin (por ejemplo, 24 horas después)
+        };
+
+        res.json(trialData);
+    } catch (error) {
+        res.status(500).send('Error retrieving trial data');
+    }
+});
+
+
 // Endpoint para obtener todos los NST
 app.get('/api/nst', async (req, res) => {
     try {

@@ -130,29 +130,16 @@
     "slice": "slice-2"
   },
   {
-    "name": "Exp-38",
-    "trialId": "",
-    "application": "App 2",
-    "node": "",
-    "targetFacility": "MDR-1",
-    "gpsi": "GPSI 2",
-    "slice": "Slice 2",
-    "startDate": "",
-    "endDate": "",
-    "status": "",
-    "id": "11"
-  },
-  {
-    "name": "qqq",
-    "trialId": "",
+    "name": "Expe-444",
+    "trialId": "Trial-6877",
     "application": "App 1",
-    "node": "",
+    "node": "South",
     "targetFacility": "BCN-1",
     "gpsi": "GPSI 1",
     "slice": "Slice 1",
-    "startDate": "",
-    "endDate": "",
-    "status": "",
+    "startDate": "10/16/2024 10:56 AM",
+    "endDate": "10/17/2024 10:56 AM",
+    "status": "In draft",
     "id": "12"
   }
 ]

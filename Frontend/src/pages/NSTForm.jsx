@@ -4,26 +4,63 @@ import { useParams, useNavigate } from 'react-router-dom';
 function NSTForm() {
   const { id } = useParams();
   const navigate = useNavigate();
+  
   const [nst, setNst] = useState({
     name: '',
     trialId: '',
     application: '',
-    node: '',
+    node: 'South',
     targetFacility: '',
     gpsi: '',
     slice: '',
     startDate: '',
     endDate: '',
-    status: '',
+    status: 'In draft',
   });
 
+  const [trialOptions, setTrialOptions] = useState([]);
+  
   // Opciones para los desplegables
   const applicationOptions = ['App 1', 'App 2', 'App 3'];
   const facilityOptions = ['BCN-1', 'BCN-2', 'MDR-1', 'MDR-2'];
   const gpsiOptions = ['GPSI 1', 'GPSI 2', 'GPSI 3'];
   const sliceOptions = ['Slice 1', 'Slice 2', 'Slice 3'];
 
+// Función para formatear la fecha en el formato DD/MM/YYYY HH:MM AM/PM
+const formatDate = (date) => {
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Los meses son base 0
+  const year = date.getFullYear();
+  
+  // Formato de hora HH:MM AM/PM
+  let hours = date.getHours();
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12; // Convertir a formato 12 horas
+  hours = hours ? String(hours).padStart(2, '0') : '12'; // La hora '0' se convierte en '12'
+
+  return `${day}/${month}/${year} ${hours}:${minutes} ${ampm}`;
+};
+
+  // Llamada para obtener un Trial ID y sus tiempos
+  const fetchTrialData = async () => {
+    const response = await fetch('http://localhost:5000/api/trial');
+    if (response.ok) {
+        const trialData = await response.json();
+        setNst((prevNst) => ({
+            ...prevNst,
+            trialId: trialData.trialId,
+            startDate: formatDate(new Date(trialData.startTime)), // Convierte startTime
+            endDate: formatDate(new Date(trialData.endTime)), // Convierte endTime
+        }));
+    } else {
+        console.error('Error fetching trial data:', response.statusText);
+    }
+  };
+
   useEffect(() => {
+    fetchTrialData(); // Llamada a la API para obtener el trial ID al cargar el componente
+
     if (id) {
       // Si se está editando un NST existente
       const fetchNST = async () => {
@@ -94,15 +131,50 @@ function NSTForm() {
               name="trialId"
               type="text"
               value={nst.trialId}
-              onChange={handleChange}
-              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
-              placeholder="Enter Trial ID"
+              readOnly // Campo de solo lectura
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               disabled
             />
           </div>
         </div>
 
-
+        <div className="flex space-x-4 mb-4">
+          {/* Campo Start Date */}
+          <div className="w-1/2">
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
+                Start Date
+              </label>
+              <input
+                id="startDate"
+                name="startDate"
+                type="text"
+                value={nst.startDate}
+                readOnly // Campo de solo lectura
+                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                disabled
+              />
+            </div>
+          </div>
+          {/* Campo End Date */}
+          <div className="w-1/2">
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
+                End Date
+              </label>
+              <input
+                id="endDate"
+                name="endDate"
+                type="text"
+                value={nst.endDate}
+                readOnly // Campo de solo lectura
+                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                disabled
+              />
+            </div>
+          </div>
+        </div>
+        
         {/* Campo Application */}
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="application">
@@ -116,15 +188,15 @@ function NSTForm() {
             className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
           >
             <option value="">Select Application</option>
-            {applicationOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
+            {applicationOptions.map((app) => (
+              <option key={app} value={app}>
+                {app}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Campo Facility */}
+        {/* Campo Target Facility */}
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="targetFacility">
             Target Facility
@@ -136,115 +208,70 @@ function NSTForm() {
             onChange={handleChange}
             className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
           >
-            <option value="">Select Facility</option>
-            {facilityOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
+            <option value="">Select Target Facility</option>
+            {facilityOptions.map((facility) => (
+              <option key={facility} value={facility}>
+                {facility}
               </option>
             ))}
           </select>
         </div>
 
-        {/* Campo Node */}
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="node">
-            Node
-          </label>
-          <input
-            id="node"
-            name="node"
-            type="text"
-            value={nst.node}
-            onChange={handleChange}
-            className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
-            placeholder="Enter Node"
-            disabled
-          />
-        </div>
-
-        {/* Agrupa Start Date y End Date en un contenedor con flex */}
         <div className="flex space-x-4 mb-4">
-          {/* Campo Start Date */}
           <div className="w-1/2">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
-              Start Date
-            </label>
-            <input
-              id="startDate"
-              name="startDate"
-              type="date"
-              value={nst.startDate}
-              onChange={handleChange}
-              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
-              disabled
-            />
+            {/* Campo GPSI */}
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="gpsi">
+                GPSI
+              </label>
+              <select
+                id="gpsi"
+                name="gpsi"
+                value={nst.gpsi}
+                onChange={handleChange}
+                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+              >
+                <option value="">Select GPSI</option>
+                {gpsiOptions.map((gpsi) => (
+                  <option key={gpsi} value={gpsi}>
+                    {gpsi}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
-
-          {/* Campo End Date */}
           <div className="w-1/2">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
-              End Date
-            </label>
-            <input
-              id="endDate"
-              name="endDate"
-              type="date"
-              value={nst.endDate}
-              onChange={handleChange}
-              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
-              disabled
-            />
+            {/* Campo Slice */}
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="slice">
+                Slice
+              </label>
+              <select
+                id="slice"
+                name="slice"
+                value={nst.slice}
+                onChange={handleChange}
+                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+              >
+                <option value="">Select Slice</option>
+                {sliceOptions.map((slice) => (
+                  <option key={slice} value={slice}>
+                    {slice}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
 
-        {/* Campo GPSI */}
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="gpsi">
-            GPSI
-          </label>
-          <select
-            id="gpsi"
-            name="gpsi"
-            value={nst.gpsi}
-            onChange={handleChange}
-            className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-          >
-            <option value="">Select GPSI</option>
-            {gpsiOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
 
-        {/* Campo Slice */}
-        <div className="mb-4">
-          <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="slice">
-            Slice
-          </label>
-          <select
-            id="slice"
-            name="slice"
-            value={nst.slice}
-            onChange={handleChange}
-            className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-          >
-            <option value="">Select Slice</option>
-            {sliceOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
 
-        {/* Botón de enviar */}
+        {/* Botón para enviar */}
         <div className="flex justify-center">
           <button
             type="submit"
-            className="w-full bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            className="bg-black w-full text-white font-bold py-2 px-4 rounded"
           >
             {id ? 'Update NST' : 'Create NST'}
           </button>
