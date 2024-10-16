@@ -83,13 +83,13 @@ function NSTList() {
       case 'Running':
         return (
           <>
-            <button className="text-yellow-500" onClick={() => handlePause(nst.id)}>
+            <button className="text-yellow-500" title="Pause NST" onClick={() => handlePause(nst.id)}>
               <PauseIcon className="h-5 w-5" />
             </button>
-            <button className="text-red-500" onClick={() => handleStop(nst.id)}>
+            <button className="text-red-500" title="Stop NST" onClick={() => handleStop(nst.id)}>
               <StopIcon className="h-5 w-5" />
             </button>
-            <button className="text-gray-500" onClick={() => handleCancel(nst.id)}>
+            <button className="text-gray-500" title="Delete NST" onClick={() => handleCancel(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
           </>
@@ -102,13 +102,13 @@ function NSTList() {
       case 'Stopped':
         return (
           <>
-            <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
-              <PencilIcon className="h-5 w-5" />
+            <Link title="Edit NST" to={`/nst/edit/${nst.id}`} className="text-blue-500">
+              <PencilIcon  className="h-5 w-5" />
             </Link>
-            <button className="text-green-500" onClick={() => handlePlay(nst.id)}>
+            <button className="text-green-500" title="Play NST" onClick={() => handlePlay(nst.id)}>
               <PlayIcon className="h-5 w-5" />
             </button>
-            <button className="text-gray-500" onClick={() => handleCancel(nst.id)}>
+            <button className="text-gray-500" title="Delete NST" onClick={() => handleCancel(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
           </>
@@ -116,13 +116,13 @@ function NSTList() {
       case 'In draft':
         return (
           <>
-            <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
+            <Link title="Edit NST" to={`/nst/edit/${nst.id}`} className="text-blue-500">
               <PencilIcon className="h-5 w-5" />
             </Link>
-            <button className="text-red-500" onClick={() => handleDelete(nst.id)}>
+            <button className="text-red-500" title="Trash draft NST" onClick={() => handleDelete(nst.id)}>
               <TrashIcon className="h-5 w-5" />
             </button>
-            <button className="text-blue-500" onClick={() => handleSend(nst.id)}>
+            <button className="text-blue-500" title="Send NST Draft to API" onClick={() => handleSend(nst.id)}>
               <PaperAirplaneIcon className="h-5 w-5" />
             </button>
           </>
