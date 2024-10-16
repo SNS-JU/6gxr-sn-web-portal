@@ -50,8 +50,25 @@ function NSTList() {
     console.log('Stopping NST:', id);
   };
 
-  const handleCancel = (id) => {
+  const handleCancel = async (id) => {
     console.log('Cancelling NST:', id);
+    const confirmDelete = window.confirm('Are you sure you want to delete this NST?');
+    if (confirmDelete) {
+      try {
+        const response = await fetch(`http://localhost:5000/api/nst/${id}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          // Filtrar el NST eliminado de la lista
+          setNsts(nsts.filter((nst) => nst.id !== id));
+        } else {
+          console.error('Error deleting NST:', response.statusText);
+        }
+      } catch (error) {
+        console.error('Error deleting NST:', error);
+      }
+    }
   };
 
   const handleSend = (id) => {
@@ -80,9 +97,6 @@ function NSTList() {
       case 'Pending':
         return (
           <>
-            <button className="text-gray-500" onClick={() => handleCancel(nst.id)}>
-              <XCircleIcon className="h-5 w-5" />
-            </button>
           </>
         );
       case 'Stopped':

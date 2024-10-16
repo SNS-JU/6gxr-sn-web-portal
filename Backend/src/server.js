@@ -32,14 +32,13 @@ const writeData = async (nsts) => {
 
 // Función auxiliar para generar un nuevo ID
 const generateNewId = (nsts) => {
-    const ids = nsts.map(nst => parseInt(nst.id, 10));
+    const ids = nsts.map(nst => nst.id); // Asumimos que el ID ya es un número
     const maxId = Math.max(...ids, 0);
-    return `${maxId + 1}`;
+    return maxId + 1; // Devuelve el nuevo ID como un número
 };
 
 app.get('/api/trial', async (req, res) => {
     try {
-        // Función para generar un ID aleatorio
         const generateTrialId = () => {
             const randomNumber = Math.floor(1000 + Math.random() * 9000); // Genera un número entre 1000 y 9999
             return `Trial-${randomNumber}`; // Devuelve el ID en el formato deseado
@@ -57,7 +56,6 @@ app.get('/api/trial', async (req, res) => {
     }
 });
 
-
 // Endpoint para obtener todos los NST
 app.get('/api/nst', async (req, res) => {
     try {
@@ -73,7 +71,7 @@ app.get('/api/nst/:id', async (req, res) => {
     const { id } = req.params;
     try {
         const nsts = await readData();
-        const nst = nsts.find(item => item.id === id);
+        const nst = nsts.find(item => item.id === parseInt(id, 10)); // Comparar como número
         if (nst) {
             res.json(nst);
         } else {
@@ -90,7 +88,7 @@ app.post('/api/nst', async (req, res) => {
     try {
         const nsts = await readData();
 
-        // Verificar si ya existe un NST con el mismo ID o datos
+        // Verificar si ya existe un NST con el mismo nombre
         const exists = nsts.find(nst => nst.name === newNST.name);
         if (exists) {
             return res.status(400).send('NST with the same name already exists');
@@ -113,7 +111,7 @@ app.put('/api/nst/:id', async (req, res) => {
     const updatedNST = req.body;
     try {
         const nsts = await readData();
-        const index = nsts.findIndex(item => item.id === id);
+        const index = nsts.findIndex(item => item.id === parseInt(id, 10)); // Comparar como número
         if (index !== -1) {
             nsts[index] = { ...nsts[index], ...updatedNST };
             await writeData(nsts);
@@ -131,7 +129,7 @@ app.delete('/api/nst/:id', async (req, res) => {
     const { id } = req.params;
     try {
         let nsts = await readData();
-        const index = nsts.findIndex(item => item.id === id);
+        const index = nsts.findIndex(item => item.id === parseInt(id, 10)); // Comparar como número
         if (index !== -1) {
             nsts.splice(index, 1); // Eliminar el NST
             await writeData(nsts);
