@@ -76,18 +76,5 @@
     "endDate": "17/10/2024 01:12 PM",
     "status": "In draft",
     "id": 11
-  },
-  {
-    "name": "exp-6789",
-    "trialId": "Trial-8743",
-    "application": "App 1",
-    "node": "South",
-    "targetFacility": "BCN-1",
-    "gpsi": "GPSI 1",
-    "slice": "Slice 2",
-    "startDate": "16/10/2024 01:19 PM",
-    "endDate": "17/10/2024 01:19 PM",
-    "status": "Running",
-    "id": 12
   }
 ]
