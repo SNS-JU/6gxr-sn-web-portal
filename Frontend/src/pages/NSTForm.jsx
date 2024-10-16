@@ -19,28 +19,28 @@ function NSTForm() {
   });
 
   const [trialOptions, setTrialOptions] = useState([]);
-  
+  const [formValid, setFormValid] = useState(false);
+
   // Opciones para los desplegables
   const applicationOptions = ['App 1', 'App 2', 'App 3'];
   const facilityOptions = ['BCN-1', 'BCN-2', 'MDR-1', 'MDR-2'];
   const gpsiOptions = ['GPSI 1', 'GPSI 2', 'GPSI 3'];
   const sliceOptions = ['Slice 1', 'Slice 2', 'Slice 3'];
 
-// Función para formatear la fecha en el formato DD/MM/YYYY HH:MM AM/PM
-const formatDate = (date) => {
-  const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0'); // Los meses son base 0
-  const year = date.getFullYear();
-  
-  // Formato de hora HH:MM AM/PM
-  let hours = date.getHours();
-  const minutes = String(date.getMinutes()).padStart(2, '0');
-  const ampm = hours >= 12 ? 'PM' : 'AM';
-  hours = hours % 12; // Convertir a formato 12 horas
-  hours = hours ? String(hours).padStart(2, '0') : '12'; // La hora '0' se convierte en '12'
+  // Función para formatear la fecha en el formato DD/MM/YYYY HH:MM AM/PM
+  const formatDate = (date) => {
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    
+    let hours = date.getHours();
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? String(hours).padStart(2, '0') : '12';
 
-  return `${day}/${month}/${year} ${hours}:${minutes} ${ampm}`;
-};
+    return `${day}/${month}/${year} ${hours}:${minutes} ${ampm}`;
+  };
 
   // Llamada para obtener un Trial ID y sus tiempos
   const fetchTrialData = async () => {
@@ -50,31 +50,48 @@ const formatDate = (date) => {
         setNst((prevNst) => ({
             ...prevNst,
             trialId: trialData.trialId,
-            startDate: formatDate(new Date(trialData.startTime)), // Convierte startTime
-            endDate: formatDate(new Date(trialData.endTime)), // Convierte endTime
+            startDate: formatDate(new Date(trialData.startTime)),
+            endDate: formatDate(new Date(trialData.endTime)),
         }));
     } else {
         console.error('Error fetching trial data:', response.statusText);
     }
   };
 
+  // Validar que todos los campos obligatorios están llenos
+  const validateForm = () => {
+    const { name, application, targetFacility, gpsi, slice } = nst;
+    if (name && application && targetFacility && gpsi && slice) {
+      setFormValid(true);
+    } else {
+      setFormValid(false);
+    }
+  };
+
   useEffect(() => {
-    fetchTrialData(); // Llamada a la API para obtener el trial ID al cargar el componente
+    fetchTrialData();
 
     if (id) {
-      // Si se está editando un NST existente
       const fetchNST = async () => {
         const response = await fetch(`http://localhost:5000/api/nst/${id}`);
         const data = await response.json();
         setNst(data);
       };
-
       fetchNST();
     }
   }, [id]);
 
+  useEffect(() => {
+    validateForm(); // Validar cada vez que cambien los campos del formulario
+  }, [nst]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!formValid) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
     const method = id ? 'PUT' : 'POST';
     const url = id ? `http://localhost:5000/api/nst/${id}` : `http://localhost:5000/api/nst`;
 
@@ -118,6 +135,7 @@ const formatDate = (date) => {
               onChange={handleChange}
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               placeholder="Enter NST name"
+              required
             />
           </div>
 
@@ -131,7 +149,7 @@ const formatDate = (date) => {
               name="trialId"
               type="text"
               value={nst.trialId}
-              readOnly // Campo de solo lectura
+              readOnly
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               disabled
             />
@@ -141,37 +159,34 @@ const formatDate = (date) => {
         <div className="flex space-x-4 mb-4">
           {/* Campo Start Date */}
           <div className="w-1/2">
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
-                Start Date
-              </label>
-              <input
-                id="startDate"
-                name="startDate"
-                type="text"
-                value={nst.startDate}
-                readOnly // Campo de solo lectura
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                disabled
-              />
-            </div>
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
+              Start Date
+            </label>
+            <input
+              id="startDate"
+              name="startDate"
+              type="text"
+              value={nst.startDate}
+              readOnly
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+              disabled
+            />
           </div>
+
           {/* Campo End Date */}
           <div className="w-1/2">
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
-                End Date
-              </label>
-              <input
-                id="endDate"
-                name="endDate"
-                type="text"
-                value={nst.endDate}
-                readOnly // Campo de solo lectura
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                disabled
-              />
-            </div>
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
+              End Date
+            </label>
+            <input
+              id="endDate"
+              name="endDate"
+              type="text"
+              value={nst.endDate}
+              readOnly
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+              disabled
+            />
           </div>
         </div>
         
@@ -186,6 +201,7 @@ const formatDate = (date) => {
             value={nst.application}
             onChange={handleChange}
             className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+            required
           >
             <option value="">Select Application</option>
             {applicationOptions.map((app) => (
@@ -207,6 +223,7 @@ const formatDate = (date) => {
             value={nst.targetFacility}
             onChange={handleChange}
             className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+            required
           >
             <option value="">Select Target Facility</option>
             {facilityOptions.map((facility) => (
@@ -230,6 +247,7 @@ const formatDate = (date) => {
                 value={nst.gpsi}
                 onChange={handleChange}
                 className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                required
               >
                 <option value="">Select GPSI</option>
                 {gpsiOptions.map((gpsi) => (
@@ -240,6 +258,7 @@ const formatDate = (date) => {
               </select>
             </div>
           </div>
+
           <div className="w-1/2">
             {/* Campo Slice */}
             <div className="mb-4">
@@ -252,6 +271,7 @@ const formatDate = (date) => {
                 value={nst.slice}
                 onChange={handleChange}
                 className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                required
               >
                 <option value="">Select Slice</option>
                 {sliceOptions.map((slice) => (
@@ -264,16 +284,16 @@ const formatDate = (date) => {
           </div>
         </div>
 
-
-
-
-        {/* Botón para enviar */}
-        <div className="flex justify-center">
+        {/* Botón de envío */}
+        <div className="text-center">
           <button
             type="submit"
-            className="bg-black w-full text-white font-bold py-2 px-4 rounded"
+            disabled={!formValid}
+            className={`w-full py-2 px-4 rounded text-white ${
+              formValid ? 'bg-black' : 'bg-gray-400 cursor-not-allowed'
+            }`}
           >
-            {id ? 'Update NST' : 'Save NST Draft'}
+            {id ? 'Update NST' : 'Create NST'}
           </button>
         </div>
       </form>
