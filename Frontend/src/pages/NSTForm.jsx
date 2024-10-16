@@ -273,7 +273,7 @@ const formatDate = (date) => {
             type="submit"
             className="bg-black w-full text-white font-bold py-2 px-4 rounded"
           >
-            {id ? 'Update NST' : 'Create NST'}
+            {id ? 'Update NST' : 'Save NST Draft'}
           </button>
         </div>
       </form>
