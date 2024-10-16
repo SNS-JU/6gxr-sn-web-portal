@@ -17,7 +17,7 @@ function NSTForm() {
     status: '',
   });
 
-  // Opciones para los desplegables (carga estática, se puede cambiar por dinámica si es necesario)
+  // Opciones para los desplegables
   const applicationOptions = ['App 1', 'App 2', 'App 3'];
   const facilityOptions = ['BCN-1', 'BCN-2', 'MDR-1', 'MDR-2'];
   const gpsiOptions = ['GPSI 1', 'GPSI 2', 'GPSI 3'];
@@ -25,7 +25,7 @@ function NSTForm() {
 
   useEffect(() => {
     if (id) {
-      // Si se está editando un NST existente, obtenemos los datos desde el servidor
+      // Si se está editando un NST existente
       const fetchNST = async () => {
         const response = await fetch(`http://localhost:5000/api/nst/${id}`);
         const data = await response.json();
@@ -50,7 +50,7 @@ function NSTForm() {
     });
 
     if (response.ok) {
-      navigate('/nst'); // Redirige a la página de NSTs después de guardar
+      navigate('/nst');
     } else {
       console.error('Error saving NST:', response.statusText);
     }
@@ -65,8 +65,8 @@ function NSTForm() {
       <h2 className="text-2xl font-bold mb-4 text-center">{id ? 'Edit NST' : 'Create NST'}</h2>
       <p className="text-gray-500 text-center mb-6">Fill in the details to create a new NST.</p>
       <form onSubmit={handleSubmit}>
-        
-        {/* Agrupa NST Name y Trial ID */}
+
+        {/* Agrupa NST Name y Trial ID en un contenedor con flex */}
         <div className="flex space-x-4 mb-4">
           {/* Campo Name */}
           <div className="w-1/2">
@@ -101,6 +101,7 @@ function NSTForm() {
             />
           </div>
         </div>
+
 
         {/* Campo Application */}
         <div className="mb-4">
@@ -153,16 +154,17 @@ function NSTForm() {
             id="node"
             name="node"
             type="text"
-            value="South"
+            value={nst.node}
             onChange={handleChange}
             className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 bg-gray-100 cursor-not-allowed"
-            placeholder={nst.node}
+            placeholder="Enter Node"
             disabled
           />
         </div>
 
-        {/* Start Date y End Date */}
+        {/* Agrupa Start Date y End Date en un contenedor con flex */}
         <div className="flex space-x-4 mb-4">
+          {/* Campo Start Date */}
           <div className="w-1/2">
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
               Start Date
@@ -178,6 +180,7 @@ function NSTForm() {
             />
           </div>
 
+          {/* Campo End Date */}
           <div className="w-1/2">
             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
               End Date
@@ -193,6 +196,7 @@ function NSTForm() {
             />
           </div>
         </div>
+
 
         {/* Campo GPSI */}
         <div className="mb-4">
@@ -236,11 +240,11 @@ function NSTForm() {
           </select>
         </div>
 
-        {/* Botón de Guardar */}
-        <div className="flex justify-end">
+        {/* Botón de enviar */}
+        <div className="flex justify-center">
           <button
             type="submit"
-            className=" bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded"
+            className="w-full bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
           >
             {id ? 'Update NST' : 'Create NST'}
           </button>

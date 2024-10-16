@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PencilIcon, PlayIcon, PauseIcon, StopIcon, XCircleIcon, TrashIcon, PaperAirplaneIcon } from '@heroicons/react/24/solid';
 
 function NSTList() {
   const [nsts, setNsts] = useState([]);
@@ -31,6 +32,90 @@ function NSTList() {
       } catch (error) {
         console.error('Error deleting NST:', error);
       }
+    }
+  };
+
+  const handlePlay = (id) => {
+    console.log('Playing NST:', id);
+  };
+
+  const handlePause = (id) => {
+    console.log('Pausing NST:', id);
+  };
+
+  const handleStop = (id) => {
+    console.log('Stopping NST:', id);
+  };
+
+  const handleCancel = (id) => {
+    console.log('Cancelling NST:', id);
+  };
+
+  const handleSend = (id) => {
+    console.log('Sending NST:', id);
+  };
+
+  // Función para mostrar los iconos según el estado
+  const renderIconsByStatus = (nst) => {
+    switch (nst.status) {
+      case 'Running':
+        return (
+          <>
+            <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
+              <PencilIcon className="h-5 w-5" />
+            </Link>
+            <button className="text-yellow-500" onClick={() => handlePause(nst.id)}>
+              <PauseIcon className="h-5 w-5" />
+            </button>
+            <button className="text-red-500" onClick={() => handleStop(nst.id)}>
+              <StopIcon className="h-5 w-5" />
+            </button>
+            <button className="text-gray-500" onClick={() => handleCancel(nst.id)}>
+              <XCircleIcon className="h-5 w-5" />
+            </button>
+          </>
+        );
+      case 'Pending':
+        return (
+          <>
+            <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
+              <PencilIcon className="h-5 w-5" />
+            </Link>
+            <button className="text-gray-500" onClick={() => handleCancel(nst.id)}>
+              <XCircleIcon className="h-5 w-5" />
+            </button>
+          </>
+        );
+      case 'Stopped':
+        return (
+          <>
+            <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
+              <PencilIcon className="h-5 w-5" />
+            </Link>
+            <button className="text-green-500" onClick={() => handlePlay(nst.id)}>
+              <PlayIcon className="h-5 w-5" />
+            </button>
+            <button className="text-gray-500" onClick={() => handleCancel(nst.id)}>
+              <XCircleIcon className="h-5 w-5" />
+            </button>
+          </>
+        );
+      case 'In draft':
+        return (
+          <>
+            <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">
+              <PencilIcon className="h-5 w-5" />
+            </Link>
+            <button className="text-red-500" onClick={() => handleDelete(nst.id)}>
+              <TrashIcon className="h-5 w-5" />
+            </button>
+            <button className="text-blue-500" onClick={() => handleSend(nst.id)}>
+              <PaperAirplaneIcon className="h-5 w-5" />
+            </button>
+          </>
+        );
+      default:
+        return null;
     }
   };
 
@@ -68,14 +153,8 @@ function NSTList() {
               <td className="px-4 py-2">{nst.startDate}</td>
               <td className="px-4 py-2">{nst.endDate}</td>
               <td className="px-4 py-2">{nst.status}</td>
-              <td className="px-4 py-2 space-x-2">
-                <Link to={`/nst/edit/${nst.id}`} className="text-blue-500">Edit</Link>
-                <button
-                  className="text-red-500"
-                  onClick={() => handleDelete(nst.id)}
-                >
-                  Delete
-                </button>
+              <td className="px-4 py-2 flex justify-between items-center space-x-4">
+                {renderIconsByStatus(nst)}
               </td>
             </tr>
           ))}
