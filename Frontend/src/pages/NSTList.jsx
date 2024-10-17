@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PencilIcon, PlayIcon, PauseIcon, StopIcon, XCircleIcon, TrashIcon, PaperAirplaneIcon } from '@heroicons/react/24/solid';
+import { PencilIcon, PlayIcon, PauseIcon, StopIcon, XCircleIcon, TrashIcon, PaperAirplaneIcon, InformationCircleIcon } from '@heroicons/react/24/solid';
 import NSTSender from './NSTSender'; // Asegúrate de importar el componente NSTSender
 
 function NSTList() {
@@ -50,6 +50,10 @@ function NSTList() {
     console.log('Stopping NST:', id);
   };
 
+  const handleInfo = (id) => {
+    console.log('Info NST:', id);
+  };
+
   const handleCancel = async (id) => {
     console.log('Cancelling NST:', id);
     const confirmDelete = window.confirm('Are you sure you want to delete this NST?');
@@ -89,6 +93,9 @@ function NSTList() {
             <button className="text-red-500" title="Stop NST" onClick={() => handleStop(nst.id)}>
               <StopIcon className="h-5 w-5" />
             </button>
+            <button className="text-blue-500" title="Info NST" onClick={() => handleInfo(nst.id)}>
+              <InformationCircleIcon className="h-5 w-5" />
+            </button>
             <button className="text-gray-500" title="Delete NST" onClick={() => handleCancel(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
@@ -108,6 +115,9 @@ function NSTList() {
             <button className="text-green-500" title="Play NST" onClick={() => handlePlay(nst.id)}>
               <PlayIcon className="h-5 w-5" />
             </button>
+            <button className="text-blue-500" title="Info NST" onClick={() => handleInfo(nst.id)}>
+              <InformationCircleIcon className="h-5 w-5" />
+            </button>
             <button className="text-gray-500" title="Delete NST" onClick={() => handleCancel(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
@@ -121,6 +131,9 @@ function NSTList() {
             </Link>
             <button className="text-red-500" title="Trash draft NST" onClick={() => handleDelete(nst.id)}>
               <TrashIcon className="h-5 w-5" />
+            </button>
+            <button className="text-blue-500" title="Info NST" onClick={() => handleInfo(nst.id)}>
+              <InformationCircleIcon className="h-5 w-5" />
             </button>
             <button className="text-blue-500" title="Send NST Draft to API" onClick={() => handleSend(nst.id)}>
               <PaperAirplaneIcon className="h-5 w-5" />

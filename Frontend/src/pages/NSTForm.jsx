@@ -23,9 +23,9 @@ function NSTForm() {
 
   // Opciones para los desplegables
   const applicationOptions = ['App 1', 'App 2', 'App 3'];
-  const facilityOptions = ['BCN-1', 'BCN-2', 'MDR-1', 'MDR-2'];
+  const facilityOptions = ['BCN', 'MDR'];
   const gpsiOptions = ['GPSI 1', 'GPSI 2', 'GPSI 3'];
-  const sliceOptions = ['Slice 1', 'Slice 2', 'Slice 3'];
+  const sliceOptions = ['BCN-1', 'BCN-2', 'MDR-1', 'MDR-2'];
 
   // Función para formatear la fecha en el formato DD/MM/YYYY HH:MM AM/PM
   const formatDate = (date) => {
