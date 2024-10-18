@@ -81,9 +81,9 @@ function NSTList() {
       case 'Stopped':
         return (
           <>
-            <Link title="Edit NST" to={`/nst/edit/${nst.id}`} className="text-blue-500">
+            {/*<Link title="Edit NST" to={`/nst/edit/${nst.id}`} className="text-blue-500">
               <PencilIcon className="h-5 w-5" />
-            </Link>
+            </Link>*/}
             <button className="text-green-500" title="Play NST" onClick={() => handlePlay(nst.id)}>
               <PlayIcon className="h-5 w-5" />
             </button>
