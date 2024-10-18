@@ -83,26 +83,5 @@
         "slice": "slice-2"
       }
     ]
-  },
-  {
-    "id": 11,
-    "name": "7777",
-    "trialId": "Trial-6006",
-    "application": "App 2",
-    "node": "South",
-    "targetFacility": "BCN",
-    "startDate": "16/10/2024 01:12 PM",
-    "endDate": "17/10/2024 01:12 PM",
-    "status": "In draft",
-    "gpsis": [
-      {
-        "gpsi": "GPSI 1",
-        "slice": "MDR-1"
-      },
-      {
-        "gpsi": "GPSI 3",
-        "slice": "MDR-2"
-      }
-    ]
   }
 ]

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 function NSTSender({ nst, setShowTable }) {
   const [isLoading, setIsLoading] = useState(false);
-  const [shouldNavigate, setShouldNavigate] = useState(false); // Nuevo estado para manejar la navegación
+  const [shouldNavigate, setShouldNavigate] = useState(false);
   const navigate = useNavigate();
 
   const handleBack = () => {
@@ -50,7 +50,6 @@ function NSTSender({ nst, setShowTable }) {
     }
   };
 
-  // useEffect para manejar la navegación
   useEffect(() => {
     if (shouldNavigate) {
       navigate('http://192.168.10.109:5173/nst');
@@ -79,10 +78,12 @@ function NSTSender({ nst, setShowTable }) {
               <strong>Facility:</strong> {nst.targetFacility}
             </div>
             <div className="mb-2">
-              <strong>GPSI:</strong> {nst.gpsi}
-            </div>
-            <div className="mb-2">
-              <strong>Slice:</strong> {nst.slice}
+              <strong>GPSI & Slice:</strong>
+              {nst.gpsis.map((gpsiItem, index) => (
+                <div key={index} className="ml-4">
+                   <p> * {gpsiItem.gpsi} - Slice: {gpsiItem.slice}  </p> 
+                </div>
+              ))}
             </div>
             <div className="mb-2">
               <strong>Start Time:</strong> {nst.startDate}
