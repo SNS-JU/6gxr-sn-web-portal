@@ -220,21 +220,18 @@ function NSTForm() {
 
         {/* Título con Divider */}
         <div className="flex w-full flex-col">
-          <div className="divider">Select GPSI & Slice</div>
+          <div className="divider"><b>Select GPSI & Slice</b></div>
         </div>
 
         {/* GPSI y Slice */}
         <div>
           {nst.gpsis.map((item, index) => (
-            <div key={index} className="flex items-center mb-4 space-x-4">
+            <div key={index} className="flex items-center mb-4 space-x-4 h-16"> {/* Agregar una altura fija */}
               {/* Número de GPSI & Slice */}
-              <span className="text-gray-700 text-lg font-semibold items-center">{index + 1}</span>
+              <span className="text-gray-700 text-lg font-semibold">{index + 1}.</span>
 
               {/* Campo GPSI */}
               <div className="w-1/2">
-                <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor={`gpsi-${index}`}>
-                  GPSI
-                </label>
                 <select
                   id={`gpsi-${index}`}
                   name="gpsi"
@@ -252,11 +249,10 @@ function NSTForm() {
                 </select>
               </div>
 
+              <span className="text-gray-700 text-lg font-semibold"> - </span>
+
               {/* Campo Slice */}
               <div className="w-1/2">
-                <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor={`slice-${index}`}>
-                  Slice
-                </label>
                 <select
                   id={`slice-${index}`}
                   name="slice"
@@ -289,17 +285,22 @@ function NSTForm() {
 
           {/* Botón para agregar más GPSI y Slice, centrado */}
           {nst.gpsis.length < 8 && (
-            <div className="flex justify-center mt-4">
+            <div className="flex justify-center">
               <button
                 type="button"
                 onClick={addGpsisSlice}
-                className="flex items-center text-blue-500 hover:text-blue-700 font-semibold"
+                className="flex items-center text-black font-semibold"
               >
                 <PlusCircleIcon className="h-5 w-5 mr-1" />
                 Add GPSI & Slice
               </button>
             </div>
           )}
+        </div>
+
+
+        <div className="flex w-full flex-col">
+          <div className="divider"></div>
         </div>
 
         {/* Botón de enviar */}
