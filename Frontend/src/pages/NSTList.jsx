@@ -7,6 +7,8 @@ function NSTList() {
   const [nsts, setNsts] = useState([]);
   const [selectedNST, setSelectedNST] = useState(null);
   const [showTable, setShowTable] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalContent, setModalContent] = useState([]);
 
   useEffect(() => {
     const fetchNSTData = async () => {
@@ -49,8 +51,9 @@ function NSTList() {
     console.log('Stopping NST:', id);
   };
 
-  const handleInfo = (id) => {
-    console.log('Info NST:', id);
+  const handleInfo = (gpsis) => {
+    setModalContent(gpsis); // Set the gpsis content for the modal
+    setIsModalOpen(true);   // Open the modal
   };
 
   const handleSend = (id) => {
@@ -70,9 +73,6 @@ function NSTList() {
             <button className="text-red-500" title="Stop NST" onClick={() => handleStop(nst.id)}>
               <StopIcon className="h-5 w-5" />
             </button>
-            <button className="text-blue-500" title="Info NST" onClick={() => handleInfo(nst.id)}>
-              <InformationCircleIcon className="h-5 w-5" />
-            </button>
             <button className="text-gray-500" title="Delete NST" onClick={() => handleDelete(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
@@ -87,9 +87,6 @@ function NSTList() {
             <button className="text-green-500" title="Play NST" onClick={() => handlePlay(nst.id)}>
               <PlayIcon className="h-5 w-5" />
             </button>
-            <button className="text-blue-500" title="Info NST" onClick={() => handleInfo(nst.id)}>
-              <InformationCircleIcon className="h-5 w-5" />
-            </button>
             <button className="text-gray-500" title="Delete NST" onClick={() => handleDelete(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
@@ -103,9 +100,6 @@ function NSTList() {
             </Link>
             <button className="text-red-500" title="Trash draft NST" onClick={() => handleDelete(nst.id)}>
               <TrashIcon className="h-5 w-5" />
-            </button>
-            <button className="text-blue-500" title="Info NST" onClick={() => handleInfo(nst.id)}>
-              <InformationCircleIcon className="h-5 w-5" />
             </button>
             <button className="text-blue-500" title="Send NST Draft to API" onClick={() => handleSend(nst.id)}>
               <PaperAirplaneIcon className="h-5 w-5" />
@@ -151,11 +145,11 @@ function NSTList() {
                   <td className="px-4 py-2">{nst.node}</td>
                   <td className="px-4 py-2">{nst.targetFacility}</td>
                   <td className="px-4 py-2">
-                    {nst.gpsis.map((gpsiObj, gpsiIndex) => (
-                      <div key={gpsiIndex}>
-                        {gpsiObj.gpsi} & {gpsiObj.slice}
-                      </div>
-                    ))}
+                    <button 
+                      className="text-blue-500" 
+                      onClick={() => handleInfo(nst.gpsis)}>
+                      <InformationCircleIcon className="h-5 w-5" />
+                    </button>
                   </td>
                   <td className="px-4 py-2">{nst.startDate}</td>
                   <td className="px-4 py-2">{nst.endDate}</td>
@@ -179,6 +173,7 @@ function NSTList() {
                 <th className="px-4 py-2">Node</th>
                 <th className="px-4 py-2">Facility</th>
                 <th className="px-4 py-2">GPSI & Slice</th>
+                <th className="px-4 py-2">Status</th>
                 <th className="px-4 py-2">Actions</th>
               </tr>
             </thead>
@@ -192,12 +187,13 @@ function NSTList() {
                   <td className="px-4 py-2">{nst.node}</td>
                   <td className="px-4 py-2">{nst.targetFacility}</td>
                   <td className="px-4 py-2">
-                    {nst.gpsis.map((gpsiObj, gpsiIndex) => (
-                      <div key={gpsiIndex}>
-                        {gpsiObj.gpsi} & {gpsiObj.slice}
-                      </div>
-                    ))}
+                    <button 
+                      className="text-blue-500" 
+                      onClick={() => handleInfo(nst.gpsis)}>
+                      <InformationCircleIcon className="h-5 w-5" />
+                    </button>
                   </td>
+                  <td className="px-4 py-2">{nst.status}</td>
                   <td className="px-4 py-2 flex justify-end items-center space-x-4">
                     {renderIconsByStatus(nst)}
                   </td>
@@ -205,9 +201,34 @@ function NSTList() {
               ))}
             </tbody>
           </table>
+
+          <div className="mt-4 w-1/2">
+            <Link to="/nst/create" className="w-full bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+              Create new NST
+            </Link>
+          </div>
+
+          {/* Modal */}
+          {isModalOpen && (
+            <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+              <div className="bg-white p-6 rounded-md w-1/3">
+                <h2 className="text-xl font-bold mb-2">GPSI & Slices</h2>
+                <ul>
+                  {modalContent.map((gpsiObj, index) => (
+                    <li key={index} className="mb-2">
+                      {gpsiObj.gpsi} & {gpsiObj.slice}
+                    </li>
+                  ))}
+                </ul>
+                <button className="mt-4 text-red-500" onClick={() => setIsModalOpen(false)}>
+                  Close
+                </button>
+              </div>
+            </div>
+          )}
         </>
       ) : (
-        <NSTSender selectedNST={selectedNST} setShowTable={setShowTable} />
+        <NSTSender nst={selectedNST} setShowTable={setShowTable} />
       )}
     </div>
   );
