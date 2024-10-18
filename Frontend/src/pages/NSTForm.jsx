@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 
 function NSTForm() {
   const { id } = useParams();
@@ -11,8 +12,7 @@ function NSTForm() {
     application: '',
     node: 'South',
     targetFacility: '',
-    gpsi: '',
-    slice: '',
+    gpsis: [{ gpsi: '', slice: '' }], // Estado para múltiples GPSI y Slices
     startDate: '',
     endDate: '',
     status: 'In draft',
@@ -60,8 +60,8 @@ function NSTForm() {
 
   // Validar que todos los campos obligatorios están llenos
   const validateForm = () => {
-    const { name, application, targetFacility, gpsi, slice } = nst;
-    if (name && application && targetFacility && gpsi && slice) {
+    const { name, application, targetFacility, gpsis } = nst;
+    if (name && application && targetFacility && gpsis.every(({ gpsi, slice }) => gpsi && slice)) {
       setFormValid(true);
     } else {
       setFormValid(false);
@@ -110,8 +110,27 @@ function NSTForm() {
     }
   };
 
-  const handleChange = (e) => {
-    setNst({ ...nst, [e.target.name]: e.target.value });
+  const handleChange = (e, index) => {
+    const { name, value } = e.target;
+    const newGpsis = [...nst.gpsis];
+    newGpsis[index][name] = value;
+    setNst({ ...nst, gpsis: newGpsis });
+  };
+
+  const addGpsisSlice = () => {
+    if (nst.gpsis.length < 8) {
+      setNst((prevState) => ({
+        ...prevState,
+        gpsis: [...prevState.gpsis, { gpsi: '', slice: '' }],
+      }));
+    }
+  };
+
+  const removeGpsisSlice = (index) => {
+    if (nst.gpsis.length > 1) {
+      const newGpsis = nst.gpsis.filter((_, idx) => idx !== index);
+      setNst({ ...nst, gpsis: newGpsis });
+    }
   };
 
   return (
@@ -119,7 +138,6 @@ function NSTForm() {
       <h2 className="text-2xl font-bold mb-4 text-center">{id ? 'Edit NST' : 'Create NST'}</h2>
       <p className="text-gray-500 text-center mb-6">Fill in the details to create a new NST.</p>
       <form onSubmit={handleSubmit}>
-
         {/* Agrupa NST Name y Trial ID en un contenedor con flex */}
         <div className="flex space-x-4 mb-4">
           {/* Campo Name */}
@@ -132,7 +150,7 @@ function NSTForm() {
               name="name"
               type="text"
               value={nst.name}
-              onChange={handleChange}
+              onChange={(e) => setNst({ ...nst, name: e.target.value })}
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               placeholder="Enter NST name"
               required
@@ -156,40 +174,6 @@ function NSTForm() {
           </div>
         </div>
 
-        <div className="flex space-x-4 mb-4">
-          {/* Campo Start Date */}
-          <div className="w-1/2">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
-              Start Date
-            </label>
-            <input
-              id="startDate"
-              name="startDate"
-              type="text"
-              value={nst.startDate}
-              readOnly
-              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-              disabled
-            />
-          </div>
-
-          {/* Campo End Date */}
-          <div className="w-1/2">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
-              End Date
-            </label>
-            <input
-              id="endDate"
-              name="endDate"
-              type="text"
-              value={nst.endDate}
-              readOnly
-              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-              disabled
-            />
-          </div>
-        </div>
-        
         {/* Campo Application */}
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="application">
@@ -199,7 +183,7 @@ function NSTForm() {
             id="application"
             name="application"
             value={nst.application}
-            onChange={handleChange}
+            onChange={(e) => setNst({ ...nst, application: e.target.value })}
             className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
             required
           >
@@ -221,7 +205,7 @@ function NSTForm() {
             id="targetFacility"
             name="targetFacility"
             value={nst.targetFacility}
-            onChange={handleChange}
+            onChange={(e) => setNst({ ...nst, targetFacility: e.target.value })}
             className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
             required
           >
@@ -234,68 +218,100 @@ function NSTForm() {
           </select>
         </div>
 
-        <div className="flex space-x-4 mb-4">
-          <div className="w-1/2">
-            {/* Campo GPSI */}
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="gpsi">
-                GPSI
-              </label>
-              <select
-                id="gpsi"
-                name="gpsi"
-                value={nst.gpsi}
-                onChange={handleChange}
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                required
-              >
-                <option value="">Select GPSI</option>
-                {gpsiOptions.map((gpsi) => (
-                  <option key={gpsi} value={gpsi}>
-                    {gpsi}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="w-1/2">
-            {/* Campo Slice */}
-            <div className="mb-4">
-              <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="slice">
-                Slice
-              </label>
-              <select
-                id="slice"
-                name="slice"
-                value={nst.slice}
-                onChange={handleChange}
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                required
-              >
-                <option value="">Select Slice</option>
-                {sliceOptions.map((slice) => (
-                  <option key={slice} value={slice}>
-                    {slice}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+        {/* Título con Divider */}
+        <div className="flex w-full flex-col">
+          <div className="divider">Select GPSI & Slice</div>
         </div>
 
-        {/* Botón de envío */}
-        <div className="text-center">
+        {/* GPSI y Slice */}
+        <div>
+          {nst.gpsis.map((item, index) => (
+            <div key={index} className="flex items-center mb-4 space-x-4">
+              {/* Número de GPSI & Slice */}
+              <span className="text-gray-700 text-lg font-semibold items-center">{index + 1}</span>
+
+              {/* Campo GPSI */}
+              <div className="w-1/2">
+                <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor={`gpsi-${index}`}>
+                  GPSI
+                </label>
+                <select
+                  id={`gpsi-${index}`}
+                  name="gpsi"
+                  value={item.gpsi}
+                  onChange={(e) => handleChange(e, index)}
+                  className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                  required
+                >
+                  <option value="">Select GPSI</option>
+                  {gpsiOptions.map((gpsi) => (
+                    <option key={gpsi} value={gpsi}>
+                      {gpsi}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Campo Slice */}
+              <div className="w-1/2">
+                <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor={`slice-${index}`}>
+                  Slice
+                </label>
+                <select
+                  id={`slice-${index}`}
+                  name="slice"
+                  value={item.slice}
+                  onChange={(e) => handleChange(e, index)}
+                  className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                  required
+                >
+                  <option value="">Select Slice</option>
+                  {sliceOptions.map((slice) => (
+                    <option key={slice} value={slice}>
+                      {slice}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Botón de eliminar centrado verticalmente */}
+              {nst.gpsis.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => removeGpsisSlice(index)}
+                  className="flex items-center text-red-500 hover:text-red-700 h-full"
+                >
+                  <MinusCircleIcon className="h-5 w-5" />
+                </button>
+              )}
+            </div>
+          ))}
+
+          {/* Botón para agregar más GPSI y Slice, centrado */}
+          {nst.gpsis.length < 8 && (
+            <div className="flex justify-center mt-4">
+              <button
+                type="button"
+                onClick={addGpsisSlice}
+                className="flex items-center text-blue-500 hover:text-blue-700 font-semibold"
+              >
+                <PlusCircleIcon className="h-5 w-5 mr-1" />
+                Add GPSI & Slice
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Botón de enviar */}
+        <div className="flex justify-center">
           <button
             type="submit"
-            disabled={!formValid}
-            className={`w-full py-2 px-4 rounded text-white ${
-              formValid ? 'bg-black' : 'bg-gray-400 cursor-not-allowed'
-            }`}
+            className="w-full bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
           >
             {id ? 'Update NST' : 'Create NST'}
           </button>
         </div>
+        
       </form>
     </div>
   );

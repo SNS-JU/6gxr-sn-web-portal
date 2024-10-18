@@ -9,8 +9,12 @@
     "endDate": "10/18/2024 12:00 AM",
     "node": "South",
     "status": "Stopped",
-    "gpsi": "gpsi-1",
-    "slice": "slice-1"
+    "gpsis": [
+      {
+        "gpsi": "gpsi-1",
+        "slice": "slice-1"
+      }
+    ]
   },
   {
     "id": 5,
@@ -22,8 +26,12 @@
     "endDate": "10/25/2024 12:00 AM",
     "node": "South",
     "status": "Running",
-    "gpsi": "gpsi-1",
-    "slice": "slice-1"
+    "gpsis": [
+      {
+        "gpsi": "gpsi-1",
+        "slice": "slice-1"
+      }
+    ]
   },
   {
     "id": 7,
@@ -35,8 +43,12 @@
     "endDate": "11/05/2024 12:00 AM",
     "node": "South",
     "status": "Stopped",
-    "gpsi": "gpsi-1",
-    "slice": "slice-1"
+    "gpsis": [
+      {
+        "gpsi": "gpsi-1",
+        "slice": "slice-1"
+      }
+    ]
   },
   {
     "id": 9,
@@ -48,8 +60,12 @@
     "endDate": "11/11/2024 12:00 AM",
     "node": "South",
     "status": "Running",
-    "gpsi": "gpsi-1",
-    "slice": "slice-1"
+    "gpsis": [
+      {
+        "gpsi": "gpsi-1",
+        "slice": "slice-1"
+      }
+    ]
   },
   {
     "id": 10,
@@ -61,20 +77,32 @@
     "endDate": "11/15/2024 12:00 AM",
     "node": "South",
     "status": "Pending",
-    "gpsi": "gpsi-2",
-    "slice": "slice-2"
+    "gpsis": [
+      {
+        "gpsi": "gpsi-2",
+        "slice": "slice-2"
+      }
+    ]
   },
   {
+    "id": 11,
     "name": "7777",
     "trialId": "Trial-6006",
     "application": "App 2",
     "node": "South",
-    "targetFacility": "BCN-2",
-    "gpsi": "GPSI 1",
-    "slice": "Slice 1",
+    "targetFacility": "BCN",
     "startDate": "16/10/2024 01:12 PM",
     "endDate": "17/10/2024 01:12 PM",
     "status": "In draft",
-    "id": 11
+    "gpsis": [
+      {
+        "gpsi": "GPSI 1",
+        "slice": "MDR-1"
+      },
+      {
+        "gpsi": "GPSI 3",
+        "slice": "MDR-2"
+      }
+    ]
   }
 ]
