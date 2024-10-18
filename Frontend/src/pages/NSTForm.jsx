@@ -226,7 +226,7 @@ function NSTForm() {
         {/* GPSI y Slice */}
         <div>
           {nst.gpsis.map((item, index) => (
-            <div key={index} className="flex items-center mb-4 space-x-4 h-16"> {/* Agregar una altura fija */}
+            <div key={index} className="flex items-center mb-4 space-x-4 h-10"> {/* Agregar una altura fija */}
               {/* Número de GPSI & Slice */}
               <span className="text-gray-700 text-lg font-semibold">{index + 1}.</span>
 
