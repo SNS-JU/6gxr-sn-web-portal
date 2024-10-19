@@ -174,6 +174,41 @@ function NSTForm() {
           </div>
         </div>
 
+        <div className="flex space-x-4 mb-4">
+          {/* Campo Start Date */}
+          <div className="w-1/2">
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
+              Start Date
+            </label>
+            <input
+              id="startDate"
+              name="startDate"
+              type="text"
+              value={nst.startDate}
+              readOnly
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+              disabled
+            />
+          </div>
+
+          {/* Campo End Date */}
+          <div className="w-1/2">
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
+              End Date
+            </label>
+            <input
+              id="endDate"
+              name="endDate"
+              type="text"
+              value={nst.endDate}
+              readOnly
+              className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+              disabled
+            />
+          </div>
+        </div>
+
+
         {/* Campo Application */}
         <div className="mb-4">
           <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="application">
