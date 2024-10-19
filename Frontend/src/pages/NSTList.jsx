@@ -210,19 +210,24 @@ function NSTList() {
 
           {/* Modal */}
           {isModalOpen && (
-            <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
-              <div className="bg-white p-6 rounded-md w-1/3">
-                <h2 className="text-xl font-bold mb-2">GPSI & Slices</h2>
-                <ul>
+            <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-70">
+              <div className="bg-white p-8 rounded-lg shadow-lg w-1/3 relative">
+                <button
+                  className="absolute top-2 right-2 text-gray-500 hover:text-gray-800 transition"
+                  onClick={() => setIsModalOpen(false)}
+                >
+                  &#x2715; {/* X icon for closing */}
+                </button>
+                <h2 className="text-2xl font-extrabold mb-4 text-gray-800 border-b-2 border-gray-300 pb-2">
+                  GPSI & Slices
+                </h2>
+                <ul className="space-y-2">
                   {modalContent.map((gpsiObj, index) => (
-                    <li key={index} className="mb-2">
-                      {gpsiObj.gpsi} & {gpsiObj.slice}
+                    <li key={index} className="bg-gray-100 p-4 rounded-md shadow-sm hover:bg-gray-200 transition">
+                      <span className="font-semibold">{gpsiObj.gpsi}</span> & <span className="font-semibold">{gpsiObj.slice}</span>
                     </li>
                   ))}
                 </ul>
-                <button className="mt-4 text-red-500" onClick={() => setIsModalOpen(false)}>
-                  Close
-                </button>
               </div>
             </div>
           )}

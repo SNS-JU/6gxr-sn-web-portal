@@ -83,5 +83,30 @@
         "slice": "slice-2"
       }
     ]
+  },
+  {
+    "name": "Experimiento-1",
+    "trialId": "Trial-3703",
+    "application": "App 1",
+    "node": "South",
+    "targetFacility": "BCN",
+    "gpsis": [
+      {
+        "gpsi": "GPSI 1",
+        "slice": "BCN-1"
+      },
+      {
+        "gpsi": "GPSI 2",
+        "slice": "BCN-2"
+      },
+      {
+        "gpsi": "GPSI 3",
+        "slice": "MDR-1"
+      }
+    ],
+    "startDate": "19/10/2024 10:53 AM",
+    "endDate": "20/10/2024 10:53 AM",
+    "status": "In draft",
+    "id": 11
   }
 ]
