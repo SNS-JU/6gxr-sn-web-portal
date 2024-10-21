@@ -85,8 +85,8 @@
     ]
   },
   {
-    "name": "Experimiento-1",
-    "trialId": "Trial-3703",
+    "name": "Experimento-2",
+    "trialId": "Trial-7643",
     "application": "App 1",
     "node": "South",
     "targetFacility": "BCN",
@@ -104,9 +104,47 @@
         "slice": "MDR-1"
       }
     ],
-    "startDate": "19/10/2024 10:53 AM",
-    "endDate": "20/10/2024 10:53 AM",
-    "status": "In draft",
+    "startDate": "21/10/2024 08:49 AM",
+    "endDate": "22/10/2024 08:49 AM",
+    "status": "Running",
     "id": 11
+  },
+  {
+    "name": "exp-55",
+    "trialId": "Trial-4074",
+    "application": "App 1",
+    "node": "South",
+    "targetFacility": "BCN",
+    "gpsis": [
+      {
+        "gpsi": "GPSI 1",
+        "slice": "BCN-1"
+      }
+    ],
+    "startDate": "21/10/2024 08:53 AM",
+    "endDate": "22/10/2024 08:53 AM",
+    "status": "Running",
+    "id": 12
+  },
+  {
+    "name": "wwwww",
+    "trialId": "Trial-8421",
+    "application": "App 2",
+    "node": "South",
+    "targetFacility": "BCN",
+    "gpsis": [
+      {
+        "gpsi": "GPSI 2",
+        "slice": "BCN-2"
+      },
+      {
+        "gpsi": "GPSI 3",
+        "slice": "MDR-2"
+      }
+    ],
+    "startDate": "21/10/2024 08:53 AM",
+    "endDate": "22/10/2024 08:53 AM",
+    "status": "Running",
+    "id": 13
   }
 ]

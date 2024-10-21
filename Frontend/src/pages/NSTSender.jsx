@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function NSTSender({ nst, setShowTable }) {
   const [isLoading, setIsLoading] = useState(false);
@@ -37,6 +39,16 @@ function NSTSender({ nst, setShowTable }) {
 
       const updatedNST = await response.json();
       console.log('NST updated:', updatedNST); // Mostrar el NST actualizado (opcional)
+      
+      // Mostrar mensaje de éxito
+      toast.success('NST updated successfully!', {
+        position: "top-center",
+        autoClose: 3000, // Cerrar automáticamente después de 3 segundos
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
 
       // Habilitar navegación después de 5 segundos
       setTimeout(() => {
@@ -45,6 +57,15 @@ function NSTSender({ nst, setShowTable }) {
 
     } catch (error) {
       console.error('Error:', error);
+      // Mostrar mensaje de error
+      toast.error('Failed to update NST!', {
+        position: "top-center",
+        autoClose: 3000, // Cerrar automáticamente después de 3 segundos
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+      });
     } finally {
       setIsLoading(false); // Finalizar el estado de carga
     }
@@ -120,6 +141,7 @@ function NSTSender({ nst, setShowTable }) {
           Back to List
         </button>
       </div>
+      <ToastContainer />
     </div>
   );
 }
