@@ -64,29 +64,29 @@ function NSTList() {
 
   const renderIconsByStatus = (nst) => {
     switch (nst.status) {
-      case 'Running':
+      case 'OK':
         return (
           <>
-            <button className="text-yellow-500" title="Pause NST" onClick={() => handlePause(nst.id)}>
+{/*             <button className="text-yellow-500" title="Pause NST" onClick={() => handlePause(nst.id)}>
               <PauseIcon className="h-5 w-5" />
             </button>
             <button className="text-red-500" title="Stop NST" onClick={() => handleStop(nst.id)}>
               <StopIcon className="h-5 w-5" />
-            </button>
+            </button> */}
             <button className="text-gray-500" title="Delete NST" onClick={() => handleDelete(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
           </>
         );
-      case 'Stopped':
+      case 'Error':
         return (
           <>
             {/*<Link title="Edit NST" to={`/nst/edit/${nst.id}`} className="text-blue-500">
               <PencilIcon className="h-5 w-5" />
             </Link>*/}
-            <button className="text-green-500" title="Play NST" onClick={() => handlePlay(nst.id)}>
+{/*             <button className="text-green-500" title="Play NST" onClick={() => handlePlay(nst.id)}>
               <PlayIcon className="h-5 w-5" />
-            </button>
+            </button> */}
             <button className="text-gray-500" title="Delete NST" onClick={() => handleDelete(nst.id)}>
               <XCircleIcon className="h-5 w-5" />
             </button>
@@ -111,23 +111,22 @@ function NSTList() {
     }
   };
 
-  const activeNSTs = nsts.filter(nst => ['Running', 'Pending', 'Stopped'].includes(nst.status));
+  const activeNSTs = nsts.filter(nst => ['OK', 'Error'].includes(nst.status));
   const draftNSTs = nsts.filter(nst => nst.status === 'In draft');
 
   return (
     <div className="w-full">
       {showTable ? (
         <>
-          <h2 className="text-2xl font-bold mb-4">NST List</h2>
+          <h2 className="text-2xl font-bold mb-4">Deployed NSTs</h2>
           <table className="min-w-full table-auto bg-white mb-6">
             <thead className="bg-gray-200">
               <tr>
                 <th className="px-4 py-2">#</th>
                 <th className="px-4 py-2">NST Name</th>
                 <th className="px-4 py-2">Trial ID</th>
-                <th className="px-4 py-2">Application</th>
                 <th className="px-4 py-2">Node</th>
-                <th className="px-4 py-2">Facility</th>
+                <th className="px-4 py-2">Application & Slice</th>
                 <th className="px-4 py-2">GPSI & Slice</th>
                 <th className="px-4 py-2">Start Time</th>
                 <th className="px-4 py-2">End Time</th>
@@ -141,9 +140,14 @@ function NSTList() {
                   <td className="px-4 py-2">{index + 1}</td>
                   <td className="px-4 py-2">{nst.name}</td>
                   <td className="px-4 py-2">{nst.trialId}</td>
-                  <td className="px-4 py-2">{nst.application}</td>
                   <td className="px-4 py-2">{nst.node}</td>
-                  <td className="px-4 py-2">{nst.targetFacility}</td>
+                  <td className="px-4 py-2">
+                    <button 
+                      className="text-blue-500" 
+                      onClick={() => handleInfo(nst.applications)}>
+                      <InformationCircleIcon className="h-5 w-5" />
+                    </button>
+                  </td>
                   <td className="px-4 py-2">
                     <button 
                       className="text-blue-500" 
@@ -169,9 +173,8 @@ function NSTList() {
                 <th className="px-4 py-2">#</th>
                 <th className="px-4 py-2">NST Name</th>
                 <th className="px-4 py-2">Trial ID</th>
-                <th className="px-4 py-2">Application</th>
                 <th className="px-4 py-2">Node</th>
-                <th className="px-4 py-2">Facility</th>
+                <th className="px-4 py-2">Application & Slice</th>
                 <th className="px-4 py-2">GPSI & Slice</th>
                 <th className="px-4 py-2">Status</th>
                 <th className="px-4 py-2">Actions</th>
@@ -183,9 +186,9 @@ function NSTList() {
                   <td className="px-4 py-2">{index + 1}</td>
                   <td className="px-4 py-2">{nst.name}</td>
                   <td className="px-4 py-2">{nst.trialId}</td>
-                  <td className="px-4 py-2">{nst.application}</td>
                   <td className="px-4 py-2">{nst.node}</td>
-                  <td className="px-4 py-2">{nst.targetFacility}</td>
+                  <td className="px-4 py-2">{nst.application}</td>
+
                   <td className="px-4 py-2">
                     <button 
                       className="text-blue-500" 

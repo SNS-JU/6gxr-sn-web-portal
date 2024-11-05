@@ -21,9 +21,9 @@ function NSTForm() {
   const [formValid, setFormValid] = useState(false);
 
   const applicationOptions = ['App 1', 'App 2', 'App 3'];
-  const sliceApplicationOptions = ['BCN-1', 'BCN-2', 'MDR-1', 'MDR-2'];
+  const sliceApplicationOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
   const gpsiOptions = ['GPSI 1', 'GPSI 2', 'GPSI 3'];
-  const sliceGpsiOptions = ['BCN-1', 'BCN-2', 'MDR-1', 'MDR-2'];
+  const sliceGpsiOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
 
   const formatDate = (date) => {
     const day = String(date.getDate()).padStart(2, '0');
