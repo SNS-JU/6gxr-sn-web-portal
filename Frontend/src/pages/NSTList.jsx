@@ -158,7 +158,7 @@ function NSTList() {
                   <td className="px-4 py-2">{nst.startDate}</td>
                   <td className="px-4 py-2">{nst.endDate}</td>
                   <td className="px-4 py-2">{nst.status}</td>
-                  <td className="px-4 py-2 flex justify-end items-center space-x-4">
+                  <td className="px-4 py-2 flex justify-center items-center space-x-4">
                     {renderIconsByStatus(nst)}
                   </td>
                 </tr>
@@ -187,7 +187,13 @@ function NSTList() {
                   <td className="px-4 py-2">{nst.name}</td>
                   <td className="px-4 py-2">{nst.trialId}</td>
                   <td className="px-4 py-2">{nst.node}</td>
-                  <td className="px-4 py-2">{nst.application}</td>
+                  <td className="px-4 py-2">{nst.application}
+                  <button 
+                      className="text-blue-500" 
+                      onClick={() => handleInfo(nst.gpsis)}>
+                      <InformationCircleIcon className="h-5 w-5" />
+                    </button>
+                  </td>
 
                   <td className="px-4 py-2">
                     <button 
