@@ -21,7 +21,7 @@ function Register() {
     <div className="min-h-screen flex items-center justify-center w-full bg-gradient-to-r from-[#594974] to-[#88526F]">
       <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-lg">
         <img src={logo6G} alt="6G XR Logo" className="h-32 mx-auto" />
-        <h2 className="text-2xl font-bold text-center mb-6">Create account</h2>
+        {/*  <h2 className="text-2xl font-bold text-center mb-6">Create account</h2> */}
         <form onSubmit={handleRegister}>
           <div className="mb-4">
             <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email address</label>
@@ -59,8 +59,8 @@ function Register() {
               required
             />
           </div>
-          <button type="submit" className="w-full bg-tertiary text-white p-2 rounded-md hover:bg-secondary">
-            Registrarse
+          <button type="submit" className="w-full bg-tertiary text-white p-2 rounded-md hover:bg-secondary font-bold">
+            Sign up
           </button>
         </form>
         <div className="mt-4 text-center">
