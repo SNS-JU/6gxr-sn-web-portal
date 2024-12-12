@@ -1,95 +1,19 @@
 [
   {
-    "id": 3,
-    "name": "exp13",
-    "trialId": "Trial-3",
-    "application": "app3",
-    "targetFacility": "BCN",
-    "startDate": "10/08/2024 12:00 AM",
-    "endDate": "10/18/2024 12:00 AM",
+    "id": 1,
+    "name": "Experiment Alpha",
+    "trialId": "Trial-1001",
     "node": "South",
-    "status": "Stopped",
-    "gpsis": [
+    "applications": [
       {
-        "gpsi": "gpsi-1",
-        "slice": "slice-1"
-      }
-    ]
-  },
-  {
-    "id": 5,
-    "name": "exp15",
-    "trialId": "Trial-5",
-    "application": "app5",
-    "targetFacility": "BCN",
-    "startDate": "10/15/2024 12:00 AM",
-    "endDate": "10/25/2024 12:00 AM",
-    "node": "South",
-    "status": "Running",
-    "gpsis": [
+        "application": "App A",
+        "slice": "BCN-1"
+      },
       {
-        "gpsi": "gpsi-1",
-        "slice": "slice-1"
+        "application": "App B",
+        "slice": "BCN-2"
       }
-    ]
-  },
-  {
-    "id": 7,
-    "name": "exp17",
-    "trialId": "Trial-7",
-    "application": "app7",
-    "targetFacility": "BCN",
-    "startDate": "10/25/2024 12:00 AM",
-    "endDate": "11/05/2024 12:00 AM",
-    "node": "South",
-    "status": "Stopped",
-    "gpsis": [
-      {
-        "gpsi": "gpsi-1",
-        "slice": "slice-1"
-      }
-    ]
-  },
-  {
-    "id": 9,
-    "name": "exp19",
-    "trialId": "Trial-9",
-    "application": "app9",
-    "targetFacility": "BCN",
-    "startDate": "11/01/2024 12:00 AM",
-    "endDate": "11/11/2024 12:00 AM",
-    "node": "South",
-    "status": "Running",
-    "gpsis": [
-      {
-        "gpsi": "gpsi-1",
-        "slice": "slice-1"
-      }
-    ]
-  },
-  {
-    "id": 10,
-    "name": "exp20",
-    "trialId": "Trial-10",
-    "application": "app10",
-    "targetFacility": "MDR",
-    "startDate": "11/05/2024 12:00 AM",
-    "endDate": "11/15/2024 12:00 AM",
-    "node": "South",
-    "status": "Pending",
-    "gpsis": [
-      {
-        "gpsi": "gpsi-2",
-        "slice": "slice-2"
-      }
-    ]
-  },
-  {
-    "name": "Experimento-2",
-    "trialId": "Trial-7643",
-    "application": "App 1",
-    "node": "South",
-    "targetFacility": "BCN",
+    ],
     "gpsis": [
       {
         "gpsi": "GPSI 1",
@@ -98,53 +22,283 @@
       {
         "gpsi": "GPSI 2",
         "slice": "BCN-2"
+      }
+    ],
+    "startDate": "01/11/2024 09:00 AM",
+    "endDate": "02/11/2024 09:00 AM",
+    "status": "OK"
+  },
+  {
+    "id": 3,
+    "name": "Experiment Gamma",
+    "trialId": "Trial-1003",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App D",
+        "slice": "BCN-1"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 4",
+        "slice": "BCN-1"
+      }
+    ],
+    "startDate": "05/11/2024 11:00 AM",
+    "endDate": "06/11/2024 11:00 AM",
+    "status": "OK"
+  },
+  {
+    "id": 4,
+    "name": "Experiment Delta",
+    "trialId": "Trial-1004",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App E",
+        "slice": "MDR-2"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 5",
+        "slice": "MDR-2"
+      }
+    ],
+    "startDate": "07/11/2024 10:00 AM",
+    "endDate": "08/11/2024 10:00 AM",
+    "status": "OK"
+  },
+  {
+    "id": 5,
+    "name": "Experiment Epsilon",
+    "trialId": "Trial-1005",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App F",
+        "slice": "BCN-1"
       },
       {
-        "gpsi": "GPSI 3",
+        "application": "App G",
         "slice": "MDR-1"
       }
     ],
-    "startDate": "21/10/2024 08:49 AM",
-    "endDate": "22/10/2024 08:49 AM",
-    "status": "Running",
-    "id": 11
+    "gpsis": [
+      {
+        "gpsi": "GPSI 6",
+        "slice": "BCN-1"
+      },
+      {
+        "gpsi": "GPSI 7",
+        "slice": "MDR-1"
+      }
+    ],
+    "startDate": "09/11/2024 01:00 PM",
+    "endDate": "10/11/2024 01:00 PM",
+    "status": "OK"
   },
   {
-    "name": "exp-55",
-    "trialId": "Trial-4074",
-    "application": "App 1",
+    "id": 6,
+    "name": "Experiment Zeta",
+    "trialId": "Trial-1006",
     "node": "South",
-    "targetFacility": "BCN",
+    "applications": [
+      {
+        "application": "App H",
+        "slice": "BCN-2"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 8",
+        "slice": "BCN-2"
+      }
+    ],
+    "startDate": "11/11/2024 10:00 AM",
+    "endDate": "12/11/2024 10:00 AM",
+    "status": "Error"
+  },
+  {
+    "id": 7,
+    "name": "Experiment Eta",
+    "trialId": "Trial-1007",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App I",
+        "slice": "MDR-1"
+      },
+      {
+        "application": "App J",
+        "slice": "BCN-2"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 9",
+        "slice": "MDR-1"
+      },
+      {
+        "gpsi": "GPSI 10",
+        "slice": "BCN-2"
+      }
+    ],
+    "startDate": "13/11/2024 09:00 AM",
+    "endDate": "14/11/2024 09:00 AM",
+    "status": "In draft"
+  },
+  {
+    "id": 8,
+    "name": "Experiment Theta",
+    "trialId": "Trial-1008",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App K",
+        "slice": "BCN-1"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 11",
+        "slice": "BCN-1"
+      }
+    ],
+    "startDate": "15/11/2024 11:00 AM",
+    "endDate": "16/11/2024 11:00 AM",
+    "status": "OK"
+  },
+  {
+    "id": 9,
+    "name": "Experiment Iota",
+    "trialId": "Trial-1009",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App L",
+        "slice": "MDR-2"
+      },
+      {
+        "application": "App M",
+        "slice": "BCN-2"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 12",
+        "slice": "MDR-2"
+      },
+      {
+        "gpsi": "GPSI 13",
+        "slice": "BCN-2"
+      }
+    ],
+    "startDate": "17/11/2024 08:00 AM",
+    "endDate": "18/11/2024 08:00 AM",
+    "status": "OK"
+  },
+  {
+    "id": 10,
+    "name": "Experiment Kappa",
+    "trialId": "Trial-1010",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App N",
+        "slice": "BCN-1"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 14",
+        "slice": "BCN-1"
+      }
+    ],
+    "startDate": "19/11/2024 09:00 AM",
+    "endDate": "20/11/2024 09:00 AM",
+    "status": "OK"
+  },
+  {
+    "name": "iikkeerr",
+    "trialId": "Trial-6930",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App 1",
+        "slice": "BCN-1"
+      },
+      {
+        "application": "App 2",
+        "slice": "BCN-2"
+      },
+      {
+        "application": "App 3",
+        "slice": "MDR-1"
+      }
+    ],
     "gpsis": [
       {
         "gpsi": "GPSI 1",
         "slice": "BCN-1"
+      },
+      {
+        "application": "",
+        "slice": "BCN-2",
+        "gpsi": "GPSI 2"
+      },
+      {
+        "application": "",
+        "slice": "MDR-2",
+        "gpsi": "GPSI 3"
       }
     ],
-    "startDate": "21/10/2024 08:53 AM",
-    "endDate": "22/10/2024 08:53 AM",
+    "startDate": "05/11/2024 10:03 AM",
+    "endDate": "06/11/2024 10:03 AM",
+    "status": "In draft",
+    "id": 11
+  },
+  {
+    "name": "wweerr",
+    "trialId": "Trial-6589",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App 1",
+        "slice": "BCN-LOW"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 1",
+        "slice": "MDR-HIGH"
+      }
+    ],
+    "startDate": "05/11/2024 10:05 AM",
+    "endDate": "06/11/2024 10:05 AM",
     "status": "Running",
     "id": 12
   },
   {
-    "name": "wwwww",
-    "trialId": "Trial-8421",
-    "application": "App 2",
+    "name": "zaloa",
+    "trialId": "Trial-2109",
     "node": "South",
-    "targetFacility": "BCN",
-    "gpsis": [
+    "applications": [
       {
-        "gpsi": "GPSI 2",
-        "slice": "BCN-2"
-      },
-      {
-        "gpsi": "GPSI 3",
-        "slice": "MDR-2"
+        "application": "App 1",
+        "slice": "BCN-LOW"
       }
     ],
-    "startDate": "21/10/2024 08:53 AM",
-    "endDate": "22/10/2024 08:53 AM",
-    "status": "Running",
+    "gpsis": [
+      {
+        "gpsi": "GPSI 1",
+        "slice": "BCN-HIGH"
+      }
+    ],
+    "startDate": "13/11/2024 10:38 AM",
+    "endDate": "14/11/2024 10:38 AM",
+    "status": "In draft",
     "id": 13
   }
 ]

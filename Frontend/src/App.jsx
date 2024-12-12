@@ -3,26 +3,45 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import NSTList from './pages/NSTList.jsx';
-import NSTForm from './pages/NSTForm.jsx'; // Importamos el componente del formulario
+import NSTForm from './pages/NSTForm.jsx'; 
+import Login from './pages/Login.jsx';  
+import Register from './pages/Register.jsx';  
 
 function App() {
   return (
     <Router>
-      <div className="flex">
-        {/* Sidebar que se muestra en todas las rutas */}
-        <Sidebar />
-        
-        {/* Contenido principal */}
-        <div className="flex-grow p-6">
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/nst" element={<NSTList />} />
-            <Route path="/nst/create" element={<NSTForm />} /> {/* Para crear un nuevo NST */}
-            <Route path="/nst/edit/:id" element={<NSTForm />} /> {/* Para editar un NST existente */}
-          </Routes>
-        </div>
+      <div className="min-h-screen">
+        <Routes>
+          <Route path="/login" element={<CenteredLayout><Login /></CenteredLayout>} />
+          <Route path="/register" element={<CenteredLayout><Register /></CenteredLayout>} />
+          <Route path="*" element={<MainApp />} />
+        </Routes>
       </div>
     </Router>
+  );
+}
+
+function CenteredLayout({ children }) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      {children}
+    </div>
+  );
+}
+
+function MainApp() {
+  return (
+    <div className="flex">
+      <Sidebar /> {/* El Sidebar siempre se muestra */}
+      <div className="flex-grow p-6">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/nst" element={<NSTList />} />
+          <Route path="/nst/create" element={<NSTForm />} />
+          <Route path="/nst/edit/:id" element={<NSTForm />} />
+        </Routes>
+      </div>
+    </div>
   );
 }
 
