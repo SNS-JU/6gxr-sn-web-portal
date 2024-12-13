@@ -73,8 +73,8 @@ function NSTList() {
             <button className="text-red-500" title="Stop NST" onClick={() => handleStop(nst.id)}>
               <StopIcon className="h-5 w-5" />
             </button> */}
-            <button className="text-gray-500" title="Delete NST" onClick={() => handleDelete(nst.id)}>
-              <XCircleIcon className="h-5 w-5" />
+            <button className="text-tertiary" title="Delete NST" onClick={() => handleDelete(nst.id)}>
+              <XCircleIcon className="h-6 w-6" />
             </button>
           </>
         );
@@ -87,21 +87,21 @@ function NSTList() {
 {/*             <button className="text-green-500" title="Play NST" onClick={() => handlePlay(nst.id)}>
               <PlayIcon className="h-5 w-5" />
             </button> */}
-            <button className="text-gray-500" title="Delete NST" onClick={() => handleDelete(nst.id)}>
-              <XCircleIcon className="h-5 w-5" />
+            <button className="text-tertiary" title="Delete NST" onClick={() => handleDelete(nst.id)}>
+              <XCircleIcon className="h-6 w-6" />
             </button>
           </>
         );
       case 'In draft':
         return (
           <>
-            <Link title="Edit NST" to={`/nst/edit/${nst.id}`} className="text-blue-500">
+            <Link title="Edit NST" to={`/nst/edit/${nst.id}`} className="text-tertiary">
               <PencilIcon className="h-5 w-5" />
             </Link>
-            <button className="text-red-500" title="Trash draft NST" onClick={() => handleDelete(nst.id)}>
+            <button className="text-tertiary" title="Trash draft NST" onClick={() => handleDelete(nst.id)}>
               <TrashIcon className="h-5 w-5" />
             </button>
-            <button className="text-blue-500" title="Send NST Draft to API" onClick={() => handleSend(nst.id)}>
+            <button className="text-tertiary" title="Send NST Draft to API" onClick={() => handleSend(nst.id)}>
               <PaperAirplaneIcon className="h-5 w-5" />
             </button>
           </>
@@ -143,16 +143,16 @@ function NSTList() {
                   <td className="px-4 py-2">{nst.node}</td>
                   <td className="px-4 py-2">
                     <button 
-                      className="text-blue-500" 
+                      className="text-tertiary" 
                       onClick={() => handleInfo(nst.applications)}>
-                      <InformationCircleIcon className="h-5 w-5" />
+                      <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
                   <td className="px-4 py-2">
                     <button 
-                      className="text-blue-500" 
+                      className="text-tertiary" 
                       onClick={() => handleInfo(nst.gpsis)}>
-                      <InformationCircleIcon className="h-5 w-5" />
+                      <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
                   <td className="px-4 py-2">{nst.startDate}</td>
@@ -189,17 +189,17 @@ function NSTList() {
                   <td className="px-4 py-2">{nst.node}</td>
                   <td className="px-4 py-2">{nst.application}
                   <button 
-                      className="text-blue-500" 
+                      className="text-tertiary" 
                       onClick={() => handleInfo(nst.gpsis)}>
-                      <InformationCircleIcon className="h-5 w-5" />
+                      <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
 
                   <td className="px-4 py-2">
                     <button 
-                      className="text-blue-500" 
+                      className="text-tertiary" 
                       onClick={() => handleInfo(nst.gpsis)}>
-                      <InformationCircleIcon className="h-5 w-5" />
+                      <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
                   <td className="px-4 py-2">{nst.status}</td>
@@ -211,8 +211,8 @@ function NSTList() {
             </tbody>
           </table>
 
-          <div className="mt-4 w-1/2">
-            <Link to="/nst/create" className="w-full bg-black hover:bg-gray-800 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+          <div className="mt-4 w-full">
+            <Link to="/nst/create" className="btn w-full text-lg bg-tertiary hover:bg-secondary text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
               Create new NST
             </Link>
           </div>

@@ -31,7 +31,7 @@ function Sidebar() {
       <div className="p-4 ">
         <div className="flex items-center space-x-3">
           <img
-            src="https://i.pravatar.cc/40" 
+            src="https://i.pravatar.cc/40?img=58" 
             alt="User Avatar"
             className="w-10 h-10 rounded-full"
           />
