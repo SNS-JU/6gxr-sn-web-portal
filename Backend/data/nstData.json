@@ -121,35 +121,6 @@
     "status": "Error"
   },
   {
-    "id": 7,
-    "name": "Experiment Eta",
-    "trialId": "Trial-1007",
-    "node": "South",
-    "applications": [
-      {
-        "application": "App I",
-        "slice": "MDR-1"
-      },
-      {
-        "application": "App J",
-        "slice": "BCN-2"
-      }
-    ],
-    "gpsis": [
-      {
-        "gpsi": "GPSI 9",
-        "slice": "MDR-1"
-      },
-      {
-        "gpsi": "GPSI 10",
-        "slice": "BCN-2"
-      }
-    ],
-    "startDate": "13/11/2024 09:00 AM",
-    "endDate": "14/11/2024 09:00 AM",
-    "status": "In draft"
-  },
-  {
     "id": 8,
     "name": "Experiment Theta",
     "trialId": "Trial-1008",
@@ -256,7 +227,7 @@
     ],
     "startDate": "05/11/2024 10:03 AM",
     "endDate": "06/11/2024 10:03 AM",
-    "status": "In draft",
+    "status": "OK",
     "id": 11
   },
   {
@@ -298,7 +269,28 @@
     ],
     "startDate": "13/11/2024 10:38 AM",
     "endDate": "14/11/2024 10:38 AM",
-    "status": "In draft",
+    "status": "Running",
     "id": 13
+  },
+  {
+    "name": "aaaaaa",
+    "trialId": "Trial-3758",
+    "node": "South",
+    "applications": [
+      {
+        "application": "App 1",
+        "slice": "BCN-LOW"
+      }
+    ],
+    "gpsis": [
+      {
+        "gpsi": "GPSI 1",
+        "slice": "BCN-LOW"
+      }
+    ],
+    "startDate": "13/12/2024 11:03 AM",
+    "endDate": "14/12/2024 11:03 AM",
+    "status": "Running",
+    "id": 14
   }
 ]

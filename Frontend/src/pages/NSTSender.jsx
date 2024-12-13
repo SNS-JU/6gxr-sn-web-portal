@@ -30,7 +30,7 @@ function NSTSender({ nst, setShowTable }) {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ ...nst, status: 'Running' }), // Actualizar el estado a 'Running'
+        body: JSON.stringify({ ...nst, status: 'OK' }), // Actualizar el estado a 'Running'
       });
 
       if (!response.ok) {
