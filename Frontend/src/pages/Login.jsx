@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom'; // Importa useNavigate
 import logo6G from '../assets/6g-xr-logo.png'
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate(); // Inicializa useNavigate
 
   const handleLogin = (e) => {
     e.preventDefault();
-    // Aquí podrías agregar lógica para el login, como validación o enviar los datos al backend
+    // Lógica para el login, como validación o enviar los datos al backend
     console.log('Email:', email);
     console.log('Password:', password);
+
+     // Redirigir al usuario a la página raíz
+     navigate('/');
   };
 
   return (
