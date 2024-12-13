@@ -232,7 +232,7 @@ function NSTList() {
                 </h2>
                 <ul className="space-y-2">
                   {modalContent.map((gpsiObj, index) => (
-                    <li key={index} className="bg-gray-100 p-4 rounded-md shadow-sm hover:bg-gray-200 transition">
+                    <li key={index} className="bg-tertiary text-white p-4 rounded-md shadow-sm hover:bg-gray-200 transition">
                       <span className="font-semibold">{gpsiObj.gpsi}</span> & <span className="font-semibold">{gpsiObj.slice}</span>
                     </li>
                   ))}
