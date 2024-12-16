@@ -4,6 +4,7 @@ import logo6G from '../assets/6g-xr-logo.png'
 function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [appProviderId, setAppProviderId] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
   const handleRegister = (e) => {
@@ -15,6 +16,7 @@ function Register() {
     // Aquí podrías agregar lógica para el registro, como validación o enviar los datos al backend
     console.log('Email:', email);
     console.log('Password:', password);
+    console.log('AppProviderID:', appProviderId);
   };
 
   return (
@@ -32,6 +34,18 @@ function Register() {
               placeholder="Your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+          <div className="mb-4">
+            <label htmlFor="appproviderid" className="block text-sm font-medium text-gray-700">App Provider ID</label>
+            <input
+              type="text"
+              id="appproviderid"
+              className="w-full p-2 mt-2 border rounded-md"
+              placeholder="Your app provider ID"
+              value={appProviderId}
+              onChange={(e) => setAppProviderId(e.target.value)}
               required
             />
           </div>
