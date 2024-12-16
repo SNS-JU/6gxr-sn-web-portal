@@ -38,18 +38,6 @@ function Register() {
             />
           </div>
           <div className="mb-4">
-            <label htmlFor="appproviderid" className="block text-sm font-medium text-gray-700">App Provider ID</label>
-            <input
-              type="text"
-              id="appproviderid"
-              className="w-full p-2 mt-2 border rounded-md"
-              placeholder="Your app provider ID"
-              value={appProviderId}
-              onChange={(e) => setAppProviderId(e.target.value)}
-              required
-            />
-          </div>
-          <div className="mb-4">
             <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
             <input
               type="password"
@@ -70,6 +58,18 @@ function Register() {
               placeholder="Confirm your password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+            />
+          </div>
+          <div className="mb-4">
+            <label htmlFor="appproviderid" className="block text-sm font-medium text-gray-700">App Provider ID</label>
+            <input
+              type="text"
+              id="appproviderid"
+              className="w-full p-2 mt-2 border rounded-md"
+              placeholder="Your app provider ID"
+              value={appProviderId}
+              onChange={(e) => setAppProviderId(e.target.value)}
               required
             />
           </div>
