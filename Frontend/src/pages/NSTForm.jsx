@@ -22,6 +22,8 @@ function NSTForm() {
 
   const applicationOptions = ['App 1', 'App 2', 'App 3'];
   const sliceApplicationOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
+  const resourceConsumptionOptions = ['RESERVED_RES_SHALL', 'RESERVED_RES_PREFER', 'RESERVED_RES_AVOID', 'RESERVED_RES_FORBID'];
+  const flavourIdOptions = ['FlavourID-1', 'FlavourID-2', 'FlavourID-3', 'FlavourID-4'];
   const gpsiOptions = ['GPSI 1', 'GPSI 2', 'GPSI 3'];
   const sliceGpsiOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
 
@@ -128,7 +130,7 @@ function NSTForm() {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto bg-white rounded-lg border border-gray-200 shadow-md p-6">
+    <div className="w-full max-w-6xl mx-auto bg-white rounded-lg border border-gray-200 shadow-md p-6">
       <h2 className="text-2xl font-bold mb-4 text-center">{id ? 'Edit NST' : 'Create NST'}</h2>
       <p className="text-gray-500 text-center mb-6">Fill in the details to create a new NST.</p>
       <form onSubmit={handleSubmit}>
@@ -202,7 +204,7 @@ function NSTForm() {
         {nst.applications.map((item, index) => (
           <div key={index} className="flex items-center mb-4 space-x-4 h-10">
             <span className="text-gray-700 text-lg font-semibold">{index + 1}.</span>
-            <div className="w-1/2">
+            <div className="w-1/4">
               <select
                 name="application"
                 value={item.application}
@@ -217,7 +219,7 @@ function NSTForm() {
               </select>
             </div>
             <span className="text-gray-700 text-lg font-semibold"> - </span>
-            <div className="w-1/2">
+            <div className="w-1/4">
               <select
                 name="slice"
                 value={item.slice}
@@ -228,6 +230,36 @@ function NSTForm() {
                 <option value="">Select Slice</option>
                 {sliceApplicationOptions.map((slice) => (
                   <option key={slice} value={slice}>{slice}</option>
+                ))}
+              </select>
+            </div>
+            <span className="text-gray-700 text-lg font-semibold"> - </span>
+            <div className="w-1/4">
+              <select
+                name="slice"
+                value={item.slice}
+                onChange={(e) => handleChange(e, index, 'applications')}
+                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                required
+              >
+                <option value="">Resource consumption</option>
+                {resourceConsumptionOptions.map((resource) => (
+                  <option key={resource} value={resource}>{resource}</option>
+                ))}
+              </select>
+            </div>
+            <span className="text-gray-700 text-lg font-semibold"> - </span>
+            <div className="w-1/4">
+              <select
+                name="slice"
+                value={item.slice}
+                onChange={(e) => handleChange(e, index, 'applications')}
+                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                required
+              >
+                <option value="">Flavour ID</option>
+                {flavourIdOptions.map((flavour) => (
+                  <option key={flavour} value={flavour}>{flavour}</option>
                 ))}
               </select>
             </div>
