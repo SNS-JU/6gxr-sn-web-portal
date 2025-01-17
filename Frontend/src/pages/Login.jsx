@@ -20,6 +20,9 @@ function Login() {
       // Save sessionId (optional, depending on your app's needs)
       console.log('Session ID:', sessionId);
 
+      // Save session info (for example, using localStorage or sessionStorage)
+      localStorage.setItem('isAuthenticated', 'true');
+
       // Redirect to the home page after successful login
       navigate('/');
     } catch (err) {
