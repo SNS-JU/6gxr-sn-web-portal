@@ -7,10 +7,12 @@ function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false); // Loading state
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setIsLoading(true); // Start loading
     try {
       // Call the login function from authService
       const sessionId = await authService.login(email, password);
@@ -23,6 +25,8 @@ function Login() {
     } catch (err) {
       console.error('Login failed:', err);
       setError('Invalid email or password. Please try again.'); // Display error message
+    } finally {
+      setIsLoading(false); // Stop loading
     }
   };
 
@@ -56,8 +60,12 @@ function Login() {
               required
             />
           </div>
-          <button type="submit" className="w-full bg-tertiary text-white p-2 rounded-md hover:bg-secondary font-bold">
-            Log in
+          <button
+            type="submit"
+            className={`w-full text-white p-2 rounded-md font-bold ${isLoading ? 'bg-gray-400 cursor-not-allowed text-white' : 'bg-tertiary hover:bg-secondary'}`}
+            disabled={isLoading}
+          >
+            {isLoading ? 'Logging in...' : 'Log in'}
           </button>
         </form>
         <div className="mt-4 text-center">

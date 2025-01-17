@@ -117,3 +117,11 @@ export async function logout(sessionId) {
 
   return response.json();
 }
+
+export default {
+    register,
+    deregister,
+    login,
+    logout,
+  };
+  
