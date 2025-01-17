@@ -1,0 +1,119 @@
+/**
+ * Auth Service for South Node Adapter 6G-XR
+ *
+ * This service provides methods for user authentication and registration
+ * using the South Node Adapter available at the following base URL:
+ * 
+ * South Node Adapter: http://10.15.125.12:8080
+ * 
+ * Endpoints:
+ * - Register: http://10.15.125.12:8080/register
+ *   Use this endpoint to register new users in the system.
+ * 
+ * - Login: http://10.15.125.12:8080/login
+ *   Use this endpoint to log in and retrieve the session ID required
+ *   for subsequent requests.
+ * 
+ * This service makes HTTP requests using the Fetch API.
+ */
+
+
+const BASE_URL = "http://10.15.125.12:8080";
+
+/**
+ * Register a new user
+ * @param {string} user - The username
+ * @param {string} password - The password
+ * @param {string} appProviderId - The App Provider ID
+ * @returns {Promise<Response>} Response object
+ */
+export async function register(user, password, appProviderId) {
+  const url = `${BASE_URL}/register`;
+  const params = new URLSearchParams({ user, password, appProviderId });
+
+  const response = await fetch(`${url}?${params}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to register: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+/**
+ * De-register a user
+ * @param {string} user - The username
+ * @param {string} password - The password
+ * @param {string} appProviderId - The App Provider ID
+ * @returns {Promise<Response>} Response object
+ */
+export async function deregister(user, password, appProviderId) {
+  const url = `${BASE_URL}/register`;
+  const params = new URLSearchParams({ user, password, appProviderId });
+
+  const response = await fetch(`${url}?${params}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to de-register: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Login a user
+ * @param {string} user - The username
+ * @param {string} password - The password
+ * @returns {Promise<string>} Session ID
+ */
+export async function login(user, password) {
+  const url = `${BASE_URL}/login`;
+  const params = new URLSearchParams({ user, password });
+
+  const response = await fetch(`${url}?${params}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to login: ${response.statusText}`);
+  }
+
+  const sessionId = await response.json();
+  return sessionId;
+}
+
+/**
+ * Logout a user
+ * @param {string} sessionId - The session ID
+ * @returns {Promise<Response>} Response object
+ */
+export async function logout(sessionId) {
+  const url = `${BASE_URL}/login`;
+  const params = new URLSearchParams({ sessionId });
+
+  const response = await fetch(`${url}?${params}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to logout: ${response.statusText}`);
+  }
+
+  return response.json();
+}
