@@ -1,28 +1,37 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Importa useNavigate
-import logo6G from '../assets/6g-xr-logo.png'
+import { useNavigate } from 'react-router-dom';
+import logo6G from '../assets/6g-xr-logo.png';
+import authService from '../services/authService'; // Import the authService
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const navigate = useNavigate(); // Inicializa useNavigate
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    // Lógica para el login, como validación o enviar los datos al backend
-    console.log('Email:', email);
-    console.log('Password:', password);
+    try {
+      // Call the login function from authService
+      const sessionId = await authService.login(email, password);
 
-     // Redirigir al usuario a la página raíz
-     navigate('/');
+      // Save sessionId (optional, depending on your app's needs)
+      console.log('Session ID:', sessionId);
+
+      // Redirect to the home page after successful login
+      navigate('/');
+    } catch (err) {
+      console.error('Login failed:', err);
+      setError('Invalid email or password. Please try again.'); // Display error message
+    }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center w-full bg-gradient-to-r from-[#594974] to-[#88526F]">
       <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-lg">
         <img src={logo6G} alt="6G XR Logo" className="h-48 mx-auto" />
-        {/* <h2 className="text-2xl font-bold text-center mb-6">Log in</h2> */}
         <form onSubmit={handleLogin}>
+          {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
           <div className="mb-4">
             <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email address</label>
             <input
