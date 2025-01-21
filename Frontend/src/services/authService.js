@@ -18,7 +18,8 @@
  */
 
 
-const BASE_URL = "http://10.15.125.12:8080";
+// const BASE_URL = "http://10.15.125.12:8080";
+const BASE_URL = "http://localhost:3001/south-node-adapter/v3"  // Mockoon endpoint with 3.1.0 swagger data
 
 /**
  * Register a new user
@@ -31,18 +32,25 @@ export async function register(user, password, appProviderId) {
   const url = `${BASE_URL}/register`;
   const params = new URLSearchParams({ user, password, appProviderId });
 
-  const response = await fetch(`${url}?${params}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
+  try {
+    const response = await fetch(`${url}?${params}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
-  if (!response.ok) {
-    throw new Error(`Failed to register: ${response.statusText}`);
+    if (!response.ok) {
+      throw new Error(`Failed to register: ${response.statusText}`);
+    }
+
+    // Intenta procesar la respuesta como JSON, pero maneja casos de respuestas vacías
+    const text = await response.text();
+    return text ? JSON.parse(text) : {};
+  } catch (error) {
+    console.error("Error during registration:", error);
+    throw error;
   }
-
-  return response.json();
 }
 
 /**

@@ -33,7 +33,7 @@ function Register() {
       // Redirect to login after successful registration
       setTimeout(() => {
         navigate('/login');
-      }, 2000); // 2 seconds delay for better UX before redirection
+      }, 3500); // 3.5 seconds delay for better UX before redirection
     } catch (error) {
       setErrorMessage(error.message || 'Registration failed');
       setSuccessMessage('');
