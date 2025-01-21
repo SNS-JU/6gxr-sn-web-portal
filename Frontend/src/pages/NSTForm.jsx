@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { getGpsis } from '../services/snaService';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 
 function NSTForm() {
@@ -20,12 +21,16 @@ function NSTForm() {
   const [trialOptions, setTrialOptions] = useState([]);
   const [formValid, setFormValid] = useState(false);
 
+  const [gpsiOptions, setGpsiOptions] = useState([]);
+
+
   const applicationOptions = ['App 1', 'App 2', 'App 3'];
   const sliceApplicationOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
   const resourceConsumptionOptions = ['RESERVED_RES_SHALL', 'RESERVED_RES_PREFER', 'RESERVED_RES_AVOID', 'RESERVED_RES_FORBID'];
   const flavourIdOptions = ['FlavourID-1', 'FlavourID-2', 'FlavourID-3', 'FlavourID-4'];
-  const gpsiOptions = ['GPSI 1', 'GPSI 2', 'GPSI 3'];
   const sliceGpsiOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
+
+ 
 
   const formatDate = (date) => {
     const day = String(date.getDate()).padStart(2, '0');
@@ -63,6 +68,20 @@ function NSTForm() {
       setFormValid(false);
     }
   };
+
+  useEffect(() => {
+    const sessionId = 'yourSessionId';  // Obtén o pasa el sessionId
+
+    // Llamada a la API para obtener las GPSI
+    getGpsis(sessionId)
+      .then((gpsis) => {
+        setGpsiOptions(gpsis);  // Actualiza el estado con los GPSI obtenidos
+      })
+      .catch((error) => {
+        console.error('Error fetching GPSI:', error);
+      });
+
+  }, []);  // Este efecto solo se ejecuta una vez al montar el componente
 
   useEffect(() => {
     fetchTrialData();
