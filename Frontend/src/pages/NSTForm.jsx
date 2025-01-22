@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getGpsis, getApplications, getSlices } from '../services/snaService';
+import { getGpsis, getApplications, getSlices, createExperiment } from '../services/snaService';
 import { getTrialIds } from '../services/uwpService';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 
@@ -19,7 +19,7 @@ function NSTForm() {
     southNodeAdapterNetworkServiceTemplate: {
       applications: [{ appId: '', appVersion: '', tcSlice: '', flavourId: '', resourceConsumption: '' }],
       subscriptions: [{ tcSlice: '', gpsi: '' }],
-      status: 'OK',
+      status: 'Draft',
     },
   });
 
@@ -47,21 +47,6 @@ function NSTForm() {
     console.log(`Formated time: ${day}/${month}/${year} ${hours}:${minutes} ${ampm}`)
     return `${day}/${month}/${year} ${hours}:${minutes} ${ampm}`;
   };
-
-/*   const fetchTrialData = async () => {
-    const response = await fetch('http://localhost:5000/api/trial');
-    if (response.ok) {
-        const trialData = await response.json();
-        setNst((prevNst) => ({
-            ...prevNst,
-            trialId: trialData.trialId,
-            startTime: formatDate(new Date(trialData.startTime)),
-            stopTime: formatDate(new Date(trialData.stopTime)),
-        }));
-    } else {
-        console.error('Error fetching trial data:', response.statusText);
-    }
-  }; */
 
   const validateForm = () => {
     const { experimentName, southNodeAdapterNetworkServiceTemplate } = nst;
@@ -157,26 +142,26 @@ function NSTForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+  
     if (!formValid) {
       alert('Please fill in all required fields.');
       return;
     }
-
-    const method = id ? 'PUT' : 'POST';
-    const url = id ? `http://localhost:5000/api/nst/${id}` : `http://localhost:5000/api/nst`;
-
-    const response = await fetch(url, {
-      method,
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(nst),
-    });
-
-    if (response.ok) {
-      navigate('/nst');
-    } else {
-      console.error('Error saving NST:', response.statusText);
+  
+    const sessionId = 'yourSessionId'; // Replace with your actual session ID
+  
+    try {
+      console.log('Submitting NST to /experiment:', nst);
+  
+      // Use the createExperiment function to send the NST
+      const response = await createExperiment(sessionId, nst);
+  
+      console.log('Experiment created successfully:', response);
+      alert('Experiment created successfully!');
+      //navigate('/nst'); // Redirect after successful creation
+    } catch (error) {
+      console.error('Error creating experiment:', error);
+      alert('Failed to create experiment. Check the console for more details.');
     }
   };
 
