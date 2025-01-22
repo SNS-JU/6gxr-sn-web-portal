@@ -87,12 +87,13 @@ function NSTForm() {
     // Llamada a la API para obtener las aplicaciones
     getApplications(sessionId)
       .then((applications) => {
-        // Extrae los valores de appName y version para cada aplicación
-        const options = applications.map(app => ({
+        const options = applications.map((app) => ({
+          appId: app.appId,
           appName: app.appMetaData.appName,
-          version: app.appMetaData.version
+          version: app.appMetaData.version,
+          supportedFlavours: app.appDeploymentTcSlices[0]?.supportedFlavours || [],
         }));
-        setApplicationOptions(options);  // Actualiza el estado con los valores obtenidos
+        setApplicationOptions(options);
       })
       .catch((error) => {
         console.error('Error fetching applications:', error);
@@ -144,8 +145,18 @@ function NSTForm() {
 
   const handleChange = (e, index, field, nestedField) => {
     const { name, value } = e.target;
+  
     const newItems = [...nst[field][nestedField]];
     newItems[index][name] = value;
+  
+    // Dynamically update flavourIdOptions based on selected application
+    if (name === 'appId') {
+      const selectedApp = applicationOptions.find((app) => app.appId === value);
+      if (selectedApp) {
+        newItems[index]['flavourIdOptions'] = selectedApp.supportedFlavours;
+      }
+    }
+  
     setNst({ ...nst, [field]: { ...nst[field], [nestedField]: newItems } });
   };
 
@@ -241,86 +252,98 @@ function NSTForm() {
         <div className="divider mt-12"><b>Select Application & Slice</b></div>
 
         <ul className="list-decimal pl-6">
-        {nst.southNodeAdapterNetworkServiceTemplate.applications.map((item, index) => (
-          <li key={index} className="mb-4">
-            <div className="flex items-center space-x-4">
-              <div className="flex space-x-4 w-full">
-                <div className="flex-1">
-                  <select className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200">
-                    <option value="" disabled>Select application</option>
-                    {applicationOptions.map((option, idx) => (
-                      <option key={idx} value={option.appName}>
-                        {option.appName} - {option.version}
-                      </option>
-                    ))}
-                  </select>
+          {nst.southNodeAdapterNetworkServiceTemplate.applications.map((item, index) => (
+            <li key={index} className="mb-4">
+              <div className="flex items-center space-x-4">
+                <div className="flex space-x-4 w-full">
+                  {/* Application Selector */}
+                  <div className="flex-1">
+                    <select
+                      id={`appId-${index}`}
+                      name="appId"
+                      value={item.appId}
+                      onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                      className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                    >
+                      <option value="" disabled>Select application</option>
+                      {applicationOptions.map((option, idx) => (
+                        <option key={idx} value={option.appId}>
+                          {option.appName} - {option.version}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Slice Selector */}
+                  <div className="flex-1">
+                    <select
+                      id={`tcSlice-${index}`}
+                      name="tcSlice"
+                      value={item.tcSlice}
+                      onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                      className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                    >
+                      <option value="" disabled>Select slice</option>
+                      {sliceApplicationOptions.map((option, idx) => (
+                        <option key={idx} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Resource Consumption Selector */}
+                  <div className="flex-1">
+                    <select
+                      id={`resourceConsumption-${index}`}
+                      name="resourceConsumption"
+                      value={item.resourceConsumption}
+                      onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                      className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                    >
+                      <option value="" disabled>Select resource consumption</option>
+                      {resourceConsumptionOptions.map((option, idx) => (
+                        <option key={idx} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Flavour Selector */}
+                  <div className="flex-1">
+                    <select
+                      id={`flavourId-${index}`}
+                      name="flavourId"
+                      value={item.flavourId}
+                      onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                      className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                    >
+                      <option value="" disabled>Select flavour</option>
+                      {(item.flavourIdOptions || []).map((option, idx) => (
+                        <option key={idx} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
-                <div className="flex-1">
-                  <select
-                    id={`tcSlice-${index}`}
-                    name="tcSlice"
-                    value={item.tcSlice}
-                    onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
-                    className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                {/* Remove Button */}
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    onClick={() => removeSlice(index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                    className={index === 0 ? 'invisible' : 'text-red-500'}
                   >
-                    <option value="" disabled>Select slice</option>
-                    {sliceApplicationOptions.map((option, idx) => (
-                      <option key={idx} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="flex-1">
-                  <select
-                    id={`resourceConsumption-${index}`}
-                    name="resourceConsumption"
-                    value={item.resourceConsumption}
-                    onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
-                    className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                  >
-                    <option value="" disabled>Select resource consumption</option>
-                    {resourceConsumptionOptions.map((option, idx) => (
-                      <option key={idx} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="flex-1">
-                  <select
-                    id={`flavourId-${index}`}
-                    name="flavourId"
-                    value={item.flavourId}
-                    onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
-                    className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                  >
-                    <option value="" disabled>Select flavour</option>
-                    {flavourIdOptions.map((option, idx) => (
-                      <option key={idx} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
+                    <MinusCircleIcon className="w-6 h-6" />
+                  </button>
                 </div>
               </div>
+            </li>
+          ))}
+        </ul>
 
-              <div className="mt-2">
-                <button
-                  type="button"
-                  onClick={() => removeSlice(index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
-                  className={index === 0 ? "invisible" : "text-red-500"}
-                >
-                  <MinusCircleIcon className="w-6 h-6" />
-                </button>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
 
 
 
