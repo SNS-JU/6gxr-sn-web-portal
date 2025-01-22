@@ -158,7 +158,7 @@ function NSTForm() {
   
       console.log('Experiment created successfully:', response);
       alert('Experiment created successfully!');
-      //navigate('/nst'); // Redirect after successful creation
+      navigate('/nst'); // Redirect after successful creation
     } catch (error) {
       console.error('Error creating experiment:', error);
       alert('Failed to create experiment. Check the console for more details.');
