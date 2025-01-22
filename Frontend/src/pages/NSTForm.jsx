@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getGpsis } from '../services/snaService';
+import { getGpsis, getApplications } from '../services/snaService';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 
 function NSTForm() {
@@ -8,29 +8,32 @@ function NSTForm() {
   const navigate = useNavigate();
   
   const [nst, setNst] = useState({
-    name: '',
     trialId: '',
-    node: 'South',
-    applications: [{ application: '', slice: '' }],
-    gpsis: [{ gpsi: '', slice: '' }],
-    startDate: '',
-    endDate: '',
-    status: 'In draft',
+    experimentName: '',
+    startTime: '',
+    stopTime: '',
+    targetNode: 'South',
+    targetFacility: 'UNUSED',
+    northNodeAdapterNetworkServiceTemplate: {},
+    southNodeAdapterNetworkServiceTemplate: {
+      applications: [{ appId: '', appVersion: '', tcSlice: '', flavourId: '', resourceConsumption: '' }],
+      subscriptions: [{ tcSlice: '', gpsi: '' }],
+      status: 'OK',
+    },
   });
 
   const [trialOptions, setTrialOptions] = useState([]);
   const [formValid, setFormValid] = useState(false);
 
   const [gpsiOptions, setGpsiOptions] = useState([]);
+  const [applicationOptions, setApplicationOptions] = useState([]);
 
 
-  const applicationOptions = ['App 1', 'App 2', 'App 3'];
+ // const applicationOptions = ['App 1', 'App 2', 'App 3'];
   const sliceApplicationOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
   const resourceConsumptionOptions = ['RESERVED_RES_SHALL', 'RESERVED_RES_PREFER', 'RESERVED_RES_AVOID', 'RESERVED_RES_FORBID'];
   const flavourIdOptions = ['FlavourID-1', 'FlavourID-2', 'FlavourID-3', 'FlavourID-4'];
   const sliceGpsiOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
-
- 
 
   const formatDate = (date) => {
     const day = String(date.getDate()).padStart(2, '0');
@@ -52,8 +55,8 @@ function NSTForm() {
         setNst((prevNst) => ({
             ...prevNst,
             trialId: trialData.trialId,
-            startDate: formatDate(new Date(trialData.startTime)),
-            endDate: formatDate(new Date(trialData.endTime)),
+            startTime: formatDate(new Date(trialData.startTime)),
+            stopTime: formatDate(new Date(trialData.stopTime)),
         }));
     } else {
         console.error('Error fetching trial data:', response.statusText);
@@ -61,8 +64,8 @@ function NSTForm() {
   };
 
   const validateForm = () => {
-    const { name, applications, gpsis } = nst;
-    if (name && applications.every(({ application, slice }) => application && slice) && gpsis.every(({ gpsi, slice }) => gpsi && slice)) {
+    const { experimentName, southNodeAdapterNetworkServiceTemplate } = nst;
+    if (experimentName && southNodeAdapterNetworkServiceTemplate.applications.every(({ appId, tcSlice }) => appId && tcSlice) && southNodeAdapterNetworkServiceTemplate.subscriptions.every(({ gpsi, tcSlice }) => gpsi && tcSlice)) {
       setFormValid(true);
     } else {
       setFormValid(false);
@@ -79,6 +82,20 @@ function NSTForm() {
       })
       .catch((error) => {
         console.error('Error fetching GPSI:', error);
+      });
+    
+    // Llamada a la API para obtener las aplicaciones
+    getApplications(sessionId)
+      .then((applications) => {
+        // Extrae los valores de appName y version para cada aplicación
+        const options = applications.map(app => ({
+          appName: app.appMetaData.appName,
+          version: app.appMetaData.version
+        }));
+        setApplicationOptions(options);  // Actualiza el estado con los valores obtenidos
+      })
+      .catch((error) => {
+        console.error('Error fetching applications:', error);
       });
 
   }, []);  // Este efecto solo se ejecuta una vez al montar el componente
@@ -125,26 +142,29 @@ function NSTForm() {
     }
   };
 
-  const handleChange = (e, index, field) => {
+  const handleChange = (e, index, field, nestedField) => {
     const { name, value } = e.target;
-    const newItems = [...nst[field]];
+    const newItems = [...nst[field][nestedField]];
     newItems[index][name] = value;
-    setNst({ ...nst, [field]: newItems });
+    setNst({ ...nst, [field]: { ...nst[field], [nestedField]: newItems } });
   };
 
-  const addSlice = (field) => {
-    if (nst[field].length < 8) {
+  const addSlice = (field, nestedField) => {
+    if (nst[field][nestedField].length < 8) {
       setNst((prevState) => ({
         ...prevState,
-        [field]: [...prevState[field], { application: '', slice: '' }],
+        [field]: {
+          ...prevState[field],
+          [nestedField]: [...prevState[field][nestedField], { appId: '', tcSlice: '', resourceConsumption: '', flavourId: '' }],
+        },
       }));
     }
   };
 
-  const removeSlice = (index, field) => {
-    if (nst[field].length > 1) {
-      const newItems = nst[field].filter((_, idx) => idx !== index);
-      setNst({ ...nst, [field]: newItems });
+  const removeSlice = (index, field, nestedField) => {
+    if (nst[field][nestedField].length > 1) {
+      const newItems = nst[field][nestedField].filter((_, idx) => idx !== index);
+      setNst({ ...nst, [field]: { ...nst[field], [nestedField]: newItems } });
     }
   };
 
@@ -155,17 +175,17 @@ function NSTForm() {
       <form onSubmit={handleSubmit}>
         <div className="flex space-x-4 mb-4">
           <div className="w-1/2">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
-              NST Name
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="experimentName">
+              Experiment Name
             </label>
             <input
-              id="name"
-              name="name"
+              id="experimentName"
+              name="experimentName"
               type="text"
-              value={nst.name}
-              onChange={(e) => setNst({ ...nst, name: e.target.value })}
+              value={nst.experimentName}
+              onChange={(e) => setNst({ ...nst, experimentName: e.target.value })}
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-              placeholder="Enter NST name"
+              placeholder="Enter Experiment Name"
               required
             />
           </div>
@@ -188,14 +208,14 @@ function NSTForm() {
 
         <div className="flex space-x-4 mb-4">
           <div className="w-1/2">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startDate">
-              Start Date
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="startTime">
+              Start Time
             </label>
             <input
-              id="startDate"
-              name="startDate"
+              id="startTime"
+              name="startTime"
               type="text"
-              value={nst.startDate}
+              value={nst.startTime}
               readOnly
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               disabled
@@ -203,14 +223,14 @@ function NSTForm() {
           </div>
 
           <div className="w-1/2">
-            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="endDate">
-              End Date
+            <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="stopTime">
+              Stop Time
             </label>
             <input
-              id="endDate"
-              name="endDate"
+              id="stopTime"
+              name="stopTime"
               type="text"
-              value={nst.endDate}
+              value={nst.stopTime}
               readOnly
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               disabled
@@ -220,155 +240,188 @@ function NSTForm() {
 
         <div className="divider mt-12"><b>Select Application & Slice</b></div>
 
-        {nst.applications.map((item, index) => (
-          <div key={index} className="flex items-center mb-4 space-x-4 h-10">
-            <span className="text-gray-700 text-lg font-semibold">{index + 1}.</span>
-            <div className="w-1/4">
-              <select
-                name="application"
-                value={item.application}
-                onChange={(e) => handleChange(e, index, 'applications')}
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                required
-              >
-                <option value="">Select Application</option>
-                {applicationOptions.map((app) => (
-                  <option key={app} value={app}>{app}</option>
-                ))}
-              </select>
-            </div>
-            <span className="text-gray-700 text-lg font-semibold"> - </span>
-            <div className="w-1/4">
-              <select
-                name="slice"
-                value={item.slice}
-                onChange={(e) => handleChange(e, index, 'applications')}
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                required
-              >
-                <option value="">Select Slice</option>
-                {sliceApplicationOptions.map((slice) => (
-                  <option key={slice} value={slice}>{slice}</option>
-                ))}
-              </select>
-            </div>
-            <span className="text-gray-700 text-lg font-semibold"> - </span>
-            <div className="w-1/4">
-              <select
-                name="slice"
-                value={item.slice}
-                onChange={(e) => handleChange(e, index, 'applications')}
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                required
-              >
-                <option value="">Resource consumption</option>
-                {resourceConsumptionOptions.map((resource) => (
-                  <option key={resource} value={resource}>{resource}</option>
-                ))}
-              </select>
-            </div>
-            <span className="text-gray-700 text-lg font-semibold"> - </span>
-            <div className="w-1/4">
-              <select
-                name="slice"
-                value={item.slice}
-                onChange={(e) => handleChange(e, index, 'applications')}
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                required
-              >
-                <option value="">Flavour ID</option>
-                {flavourIdOptions.map((flavour) => (
-                  <option key={flavour} value={flavour}>{flavour}</option>
-                ))}
-              </select>
-            </div>
-            {nst.applications.length > 1 && (
-              <button type="button" onClick={() => removeSlice(index, 'applications')} className="text-red-500 hover:text-red-700">
-                <MinusCircleIcon className="w-5 h-5"/>
-              </button>
-            )}
-          </div>
-        ))}
+        <ul className="list-decimal pl-6">
+        {nst.southNodeAdapterNetworkServiceTemplate.applications.map((item, index) => (
+          <li key={index} className="mb-4">
+            <div className="flex items-center space-x-4">
+              <div className="flex space-x-4 w-full">
+                <div className="flex-1">
+                  <select className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200">
+                    <option value="" disabled>Select application</option>
+                    {applicationOptions.map((option, idx) => (
+                      <option key={idx} value={option.appName}>
+                        {option.appName} - {option.version}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-        {/* Botón para agregar más Application & Slice, centrado */}
-        {nst.applications.length < 8 && (
-          <div className="flex justify-center">
-            <button
-              type="button"
-              onClick={() => addSlice('applications')}
-              className="flex items-center text-black font-semibold"
-            >
-              <PlusCircleIcon className="h-5 w-5 mr-1" />
-              add more
-            </button>
-          </div>
-        )}
+                <div className="flex-1">
+                  <select
+                    id={`tcSlice-${index}`}
+                    name="tcSlice"
+                    value={item.tcSlice}
+                    onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                    className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                  >
+                    <option value="" disabled>Select slice</option>
+                    {sliceApplicationOptions.map((option, idx) => (
+                      <option key={idx} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex-1">
+                  <select
+                    id={`resourceConsumption-${index}`}
+                    name="resourceConsumption"
+                    value={item.resourceConsumption}
+                    onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                    className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                  >
+                    <option value="" disabled>Select resource consumption</option>
+                    {resourceConsumptionOptions.map((option, idx) => (
+                      <option key={idx} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex-1">
+                  <select
+                    id={`flavourId-${index}`}
+                    name="flavourId"
+                    value={item.flavourId}
+                    onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                    className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                  >
+                    <option value="" disabled>Select flavour</option>
+                    {flavourIdOptions.map((option, idx) => (
+                      <option key={idx} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="mt-2">
+                <button
+                  type="button"
+                  onClick={() => removeSlice(index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
+                  className={index === 0 ? "invisible" : "text-red-500"}
+                >
+                  <MinusCircleIcon className="w-6 h-6" />
+                </button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+
+
+
+
+
+        <div className="flex justify-center mt-4">
+          <button
+            type="button"
+            onClick={() => addSlice('southNodeAdapterNetworkServiceTemplate', 'applications')}
+            className="flex items-center font-bold"
+          >
+            <PlusCircleIcon className="w-6 h-6 mr-2 " />
+            Add more 
+          </button>
+        </div>
 
         <div className="divider mt-12"><b>Select GPSI & Slice</b></div>
 
-        {nst.gpsis.map((item, index) => (
-          <div key={index} className="flex items-center mb-4 space-x-4 h-10">
-            <span className="text-gray-700 text-lg font-semibold">{index + 1}.</span>
-            <div className="w-1/2">
-              <select
-                name="gpsi"
-                value={item.gpsi}
-                onChange={(e) => handleChange(e, index, 'gpsis')}
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                required
-              >
-                <option value="">Select GPSI</option>
-                {gpsiOptions.map((gpsi) => (
-                  <option key={gpsi} value={gpsi}>{gpsi}</option>
-                ))}
-              </select>
+        <ul className="list-decimal pl-6">
+        {nst.southNodeAdapterNetworkServiceTemplate.subscriptions.map((item, index) => (
+          <li key={index} className="mb-4">
+            <div className="flex items-center space-x-4">
+              {/* Select GPSI */}
+              <div className="w-1/2">
+                <select
+                  id={`gpsi-${index}`}
+                  name="gpsi"
+                  value={item.gpsi}
+                  onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'subscriptions')}
+                  className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                >
+                  <option value="" disabled>Select GPSI</option>
+                  {gpsiOptions.map((option, idx) => (
+                    <option key={idx} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Select Slice */}
+              <div className="w-1/2">
+                <select
+                  id={`tcSlice-${index}`}
+                  name="tcSlice"
+                  value={item.tcSlice}
+                  onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'subscriptions')}
+                  className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
+                >
+                  <option value="" disabled>Select slice</option>
+                  {sliceGpsiOptions.map((option, idx) => (
+                    <option key={idx} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Invisible or Visible Remove Button */}
+              <div className="flex justify-end">
+                {index > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => removeSlice(index, 'southNodeAdapterNetworkServiceTemplate', 'subscriptions')}
+                    className="text-red-500"
+                  >
+                    <MinusCircleIcon className="w-6 h-6" />
+                  </button>
+                ) : (
+                  // Invisible button for alignment purposes
+                  <button type="button" className="w-6 h-6 opacity-0 pointer-events-none">
+                    <MinusCircleIcon />
+                  </button>
+                )}
+              </div>
             </div>
-            <span className="text-gray-700 text-lg font-semibold"> - </span>
-            <div className="w-1/2">
-              <select
-                name="slice"
-                value={item.slice}
-                onChange={(e) => handleChange(e, index, 'gpsis')}
-                className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
-                required
-              >
-                <option value="">Select Slice</option>
-                {sliceGpsiOptions.map((slice) => (
-                  <option key={slice} value={slice}>{slice}</option>
-                ))}
-              </select>
-            </div>
-            {nst.gpsis.length > 1 && (
-              <button type="button" onClick={() => removeSlice(index, 'gpsis')} className="text-red-500 hover:text-red-700">
-                <MinusCircleIcon className="w-5 h-5"/>
-              </button>
-            )}
-          </div>
+          </li>
         ))}
+      </ul>
 
-        {/* Botón para agregar más GPSI & Slice, centrado */}
-        {nst.gpsis.length < 8 && (
-          <div className="flex justify-center">
-            <button
-              type="button"
-              onClick={() => addSlice('gpsis')}
-              className="flex items-center text-black font-semibold"
-            >
-              <PlusCircleIcon className="h-5 w-5 mr-1" />
-              add more
-            </button>
-          </div>
-        )}
+        <div className="flex justify-center mt-4">
+          <button
+            type="button"
+            onClick={() => addSlice('southNodeAdapterNetworkServiceTemplate', 'subscriptions')}
+            className="flex items-center "
+          >
+            <PlusCircleIcon className="w-6 h-6 mr-2" />
+            Add more
+          </button>
+        </div>
 
-          {/* Botón de enviar */}
-          <div className="flex justify-center">
-            <button
-              type="submit"
-              className="w-full bg-tertiary hover:bg-secondary text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline mt-4"
-            >
-              {id ? 'Update NST' : 'Create NST'}
-            </button>
-          </div>
+        <div className="mt-6 flex justify-center">
+          <button
+            type="submit"
+            className={`px-4 py-2 rounded bg-blue-500 text-white ${!formValid ? 'opacity-50 cursor-not-allowed' : ''}`}
+            disabled={!formValid}
+          >
+            {id ? 'Update NST' : 'Create NST'}
+          </button>
+        </div>
       </form>
     </div>
   );
