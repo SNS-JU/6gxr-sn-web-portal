@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getGpsis, getApplications } from '../services/snaService';
+import { getGpsis, getApplications, getSlices } from '../services/snaService';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 
 function NSTForm() {
@@ -27,13 +27,18 @@ function NSTForm() {
 
   const [gpsiOptions, setGpsiOptions] = useState([]);
   const [applicationOptions, setApplicationOptions] = useState([]);
+  const [flavourIdOptions, setflavourIdOptions] = useState([]);
+
 
 
  // const applicationOptions = ['App 1', 'App 2', 'App 3'];
-  const sliceApplicationOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
+ // const sliceApplicationOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
+ // const sliceGpsiOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
+
+  const [sliceApplicationOptions, setSliceApplicationOptions] = useState([]);
+  const [sliceGpsiOptions, setSliceGpsiOptions] = useState([]);
+
   const resourceConsumptionOptions = ['RESERVED_RES_SHALL', 'RESERVED_RES_PREFER', 'RESERVED_RES_AVOID', 'RESERVED_RES_FORBID'];
-  const flavourIdOptions = ['FlavourID-1', 'FlavourID-2', 'FlavourID-3', 'FlavourID-4'];
-  const sliceGpsiOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
 
   const formatDate = (date) => {
     const day = String(date.getDate()).padStart(2, '0');
@@ -98,6 +103,16 @@ function NSTForm() {
       .catch((error) => {
         console.error('Error fetching applications:', error);
       });
+
+    // Llamada a la API para obtener los slices
+    getSlices(sessionId)
+    .then((slices) => {
+      setSliceApplicationOptions(slices); // Actualiza las opciones de slices de aplicaciones
+      setSliceGpsiOptions(slices); // Actualiza las opciones de slices para GPSI
+    })
+    .catch((error) => {
+      console.error('Error fetching slices:', error);
+    });  
 
   }, []);  // Este efecto solo se ejecuta una vez al montar el componente
 
