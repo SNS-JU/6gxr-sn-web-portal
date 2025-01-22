@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getGpsis, getApplications, getSlices } from '../services/snaService';
+import { getTrialIds } from '../services/uwpService';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 
 function NSTForm() {
@@ -28,13 +29,6 @@ function NSTForm() {
   const [gpsiOptions, setGpsiOptions] = useState([]);
   const [applicationOptions, setApplicationOptions] = useState([]);
   const [flavourIdOptions, setflavourIdOptions] = useState([]);
-
-
-
- // const applicationOptions = ['App 1', 'App 2', 'App 3'];
- // const sliceApplicationOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
- // const sliceGpsiOptions = ['BCN-LOW', 'BCN-HIGH', 'MDR-LOW', 'MDR-HIGH'];
-
   const [sliceApplicationOptions, setSliceApplicationOptions] = useState([]);
   const [sliceGpsiOptions, setSliceGpsiOptions] = useState([]);
 
@@ -50,10 +44,11 @@ function NSTForm() {
     hours = hours % 12;
     hours = hours ? String(hours).padStart(2, '0') : '12';
 
+    console.log(`Formated time: ${day}/${month}/${year} ${hours}:${minutes} ${ampm}`)
     return `${day}/${month}/${year} ${hours}:${minutes} ${ampm}`;
   };
 
-  const fetchTrialData = async () => {
+/*   const fetchTrialData = async () => {
     const response = await fetch('http://localhost:5000/api/trial');
     if (response.ok) {
         const trialData = await response.json();
@@ -66,7 +61,7 @@ function NSTForm() {
     } else {
         console.error('Error fetching trial data:', response.statusText);
     }
-  };
+  }; */
 
   const validateForm = () => {
     const { experimentName, southNodeAdapterNetworkServiceTemplate } = nst;
@@ -80,6 +75,7 @@ function NSTForm() {
   useEffect(() => {
     const sessionId = 'yourSessionId';  // Obtén o pasa el sessionId
 
+    
     // Llamada a la API para obtener las GPSI
     getGpsis(sessionId)
       .then((gpsis) => {
@@ -114,9 +110,34 @@ function NSTForm() {
       console.error('Error fetching slices:', error);
     });  
 
+    getTrialIds(sessionId)
+  .then((trials) => {
+    if (trials && trials.length > 0) {
+      const trial = trials[0]; // Obtiene el primer objeto del array
+      console.log('Trial data fetched from API:', trial);
+
+      setNst((prevNst) => {
+        const updatedNst = {
+          ...prevNst,
+          trialId: trial.trialId || '', 
+          startTime: trial.startTime ? formatDate(new Date(trial.startTime)) : '', 
+          stopTime: trial.stopTime ? formatDate(new Date(trial.stopTime)) : '', 
+        };
+        console.log('Updated NST state:', updatedNst); // Log para verificar el estado actualizado
+        return updatedNst;
+      });
+    } else {
+      console.error('No trial data found in response.');
+    }
+  })
+  .catch((error) => {
+    console.error('Error fetching Trial ID:', error);
+  });
+
+
   }, []);  // Este efecto solo se ejecuta una vez al montar el componente
 
-  useEffect(() => {
+/*   useEffect(() => {
     fetchTrialData();
 
     if (id) {
@@ -127,9 +148,10 @@ function NSTForm() {
       };
       fetchNST();
     }
-  }, [id]);
+  }, [id]); */
 
   useEffect(() => {
+    console.log('NST updated:', nst);
     validateForm();
   }, [nst]);
 
@@ -224,7 +246,7 @@ function NSTForm() {
               id="trialId"
               name="trialId"
               type="text"
-              value={nst.trialId}
+              value={nst.trialId || ''}
               readOnly
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               disabled
@@ -241,7 +263,7 @@ function NSTForm() {
               id="startTime"
               name="startTime"
               type="text"
-              value={nst.startTime}
+              value={nst.startTime || ''}
               readOnly
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               disabled
@@ -256,7 +278,7 @@ function NSTForm() {
               id="stopTime"
               name="stopTime"
               type="text"
-              value={nst.stopTime}
+              value={nst.stopTime || ''}
               readOnly
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               disabled
