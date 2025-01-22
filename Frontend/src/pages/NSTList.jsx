@@ -72,7 +72,7 @@ function NSTList() {
       const formattedDetails =
         type === 'application'
           ? details.map((item) => ({
-              appId: item.appId || 'N/A',
+              appId: item.appName + '-' +item.appVersion || item.appId || 'N/A',
               tcSlice: item.tcSlice || 'N/A',
               resourceConsumption: item.resourceConsumption || 'N/A',
               flavourId: item.flavourId || 'N/A',

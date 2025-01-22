@@ -171,11 +171,13 @@ function NSTForm() {
     const newItems = [...nst[field][nestedField]];
     newItems[index][name] = value;
   
-    // Dynamically update flavourIdOptions based on selected application
     if (name === 'appId') {
+      // Buscar la aplicación seleccionada y asignar appName y appVersion
       const selectedApp = applicationOptions.find((app) => app.appId === value);
       if (selectedApp) {
-        newItems[index]['flavourIdOptions'] = selectedApp.supportedFlavours;
+        newItems[index]['appName'] = selectedApp.appName; // Agregar el nombre de la aplicación
+        newItems[index]['appVersion'] = selectedApp.version; // Agregar la versión
+        newItems[index]['flavourIdOptions'] = selectedApp.supportedFlavours; // Actualizar las opciones de flavourId
       }
     }
   
