@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getGpsis, getApplications, getSlices, createExperiment } from '../services/snaService';
 import { getTrialIds } from '../services/uwpService';
+import { getNSTs, saveNSTs } from '../utils/storageHelper';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 
 function NSTForm() {
@@ -24,14 +25,14 @@ function NSTForm() {
   });
 
   const [trialOptions, setTrialOptions] = useState([]);
-  const [formValid, setFormValid] = useState(false);
+  const [flavourIdOptions, setflavourIdOptions] = useState([]);
 
   const [gpsiOptions, setGpsiOptions] = useState([]);
   const [applicationOptions, setApplicationOptions] = useState([]);
-  const [flavourIdOptions, setflavourIdOptions] = useState([]);
   const [sliceApplicationOptions, setSliceApplicationOptions] = useState([]);
   const [sliceGpsiOptions, setSliceGpsiOptions] = useState([]);
-
+  const [formValid, setFormValid] = useState(false);
+ 
   const resourceConsumptionOptions = ['RESERVED_RES_SHALL', 'RESERVED_RES_PREFER', 'RESERVED_RES_AVOID', 'RESERVED_RES_FORBID'];
 
   const formatDate = (date) => {
@@ -58,129 +59,120 @@ function NSTForm() {
   };
 
   useEffect(() => {
-    const sessionId = 'yourSessionId';  // Obtén o pasa el sessionId
-
-    
-    // Llamada a la API para obtener las GPSI
-    getGpsis(sessionId)
-      .then((gpsis) => {
-        setGpsiOptions(gpsis);  // Actualiza el estado con los GPSI obtenidos
-      })
-      .catch((error) => {
-        console.error('Error fetching GPSI:', error);
-      });
-    
-    // Llamada a la API para obtener las aplicaciones
-    getApplications(sessionId)
-      .then((applications) => {
-        const options = applications.map((app) => ({
+    // Cargar datos de localStorage si estamos editando un NST
+    if (id) {
+      const { draftNSTs } = getNSTs();
+      const existingNST = draftNSTs.find((item) => item.id === id);
+      if (existingNST) setNst(existingNST);
+    }
+  
+    // Obtener opciones desde la API
+    const fetchOptions = async () => {
+      try {
+        const sessionId = 'yourSessionId'; // Sustituir por el sessionId real
+  
+        // Obtener GPSIs
+        const gpsis = await getGpsis(sessionId);
+        setGpsiOptions(gpsis);
+  
+        // Obtener aplicaciones
+        const applications = await getApplications(sessionId);
+        const appOptions = applications.map((app) => ({
           appId: app.appId,
           appName: app.appMetaData.appName,
           version: app.appMetaData.version,
           supportedFlavours: app.appDeploymentTcSlices[0]?.supportedFlavours || [],
         }));
-        setApplicationOptions(options);
-      })
-      .catch((error) => {
-        console.error('Error fetching applications:', error);
-      });
-
-    // Llamada a la API para obtener los slices
-    getSlices(sessionId)
-    .then((slices) => {
-      setSliceApplicationOptions(slices); // Actualiza las opciones de slices de aplicaciones
-      setSliceGpsiOptions(slices); // Actualiza las opciones de slices para GPSI
-    })
-    .catch((error) => {
-      console.error('Error fetching slices:', error);
-    });  
-
-    getTrialIds(sessionId)
-  .then((trials) => {
-    if (trials && trials.length > 0) {
-      const trial = trials[0]; // Obtiene el primer objeto del array
-      console.log('Trial data fetched from API:', trial);
-
-      setNst((prevNst) => {
-        const updatedNst = {
-          ...prevNst,
-          trialId: trial.trialId || '', 
-          startTime: trial.startTime ? formatDate(new Date(trial.startTime)) : '', 
-          stopTime: trial.stopTime ? formatDate(new Date(trial.stopTime)) : '', 
-        };
-        console.log('Updated NST state:', updatedNst); // Log para verificar el estado actualizado
-        return updatedNst;
-      });
-    } else {
-      console.error('No trial data found in response.');
-    }
-  })
-  .catch((error) => {
-    console.error('Error fetching Trial ID:', error);
-  });
-
-
-  }, []);  // Este efecto solo se ejecuta una vez al montar el componente
-
-/*   useEffect(() => {
-    fetchTrialData();
-
-    if (id) {
-      const fetchNST = async () => {
-        const response = await fetch(`http://localhost:5000/api/nst/${id}`);
-        const data = await response.json();
-        setNst(data);
-      };
-      fetchNST();
-    }
-  }, [id]); */
-
-  useEffect(() => {
-    console.log('NST updated:', nst);
-    validateForm();
-  }, [nst]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+        setApplicationOptions(appOptions);
   
+        // Obtener slices
+        const slices = await getSlices(sessionId);
+        setSliceApplicationOptions(slices);
+        setSliceGpsiOptions(slices);
+  
+        // Solo obtener trialId, startTime y stopTime si no se está editando
+        if (!id) {
+          const trials = await getTrialIds(sessionId);
+          if (trials && trials.length > 0) {
+            const trial = trials[0]; // Tomar el primer objeto del array
+            setNst((prevNst) => ({
+              ...prevNst,
+              trialId: trial.trialId || '',
+              startTime: trial.startTime ? formatDate(new Date(trial.startTime)) : '',
+              stopTime: trial.stopTime ? formatDate(new Date(trial.stopTime)) : '',
+            }));
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching options:', error);
+      }
+    };
+  
+    fetchOptions();
+  }, [id]);
+  
+
+
+
+    // Validar el formulario
+    useEffect(() => {
+      const validateForm = () => {
+        const { experimentName, southNodeAdapterNetworkServiceTemplate } = nst;
+        const isValid =
+          experimentName &&
+          southNodeAdapterNetworkServiceTemplate.applications.every(({ appId, tcSlice }) => appId && tcSlice) &&
+          southNodeAdapterNetworkServiceTemplate.subscriptions.every(({ gpsi, tcSlice }) => gpsi && tcSlice);
+        setFormValid(isValid);
+      };
+  
+      validateForm();
+    }, [nst]);
+
+  // Guardar o actualizar un NST
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
     if (!formValid) {
       alert('Please fill in all required fields.');
       return;
     }
-  
-    const sessionId = 'yourSessionId'; // Replace with your actual session ID
-  
-    try {
-      console.log('Submitting NST to /experiment:', nst);
-  
-      // Use the createExperiment function to send the NST
-      const response = await createExperiment(sessionId, nst);
-  
-      console.log('Experiment created successfully:', response);
-      alert('Experiment created successfully!');
-      navigate('/nst'); // Redirect after successful creation
-    } catch (error) {
-      console.error('Error creating experiment:', error);
-      alert('Failed to create experiment. Check the console for more details.');
+
+    const { draftNSTs } = getNSTs();
+    let updatedDraftNSTs;
+
+    if (id) {
+      // Editar un NST existente
+      updatedDraftNSTs = draftNSTs.map((item) => (item.id === id ? nst : item));
+    } else {
+      // Crear un nuevo NST
+      const newId = `nst-${Date.now()}`;
+      const newNST = { ...nst, id: newId };
+      updatedDraftNSTs = [...draftNSTs, newNST];
     }
+
+    // Guardar en localStorage
+    saveNSTs({ draftNSTs: updatedDraftNSTs });
+
+    alert(id ? 'NST updated successfully!' : 'NST created successfully!');
+    navigate('/nst'); // Redirigir a la lista de NSTs
   };
 
+  // Manejar cambios en los campos
   const handleChange = (e, index, field, nestedField) => {
     const { name, value } = e.target;
-  
     const newItems = [...nst[field][nestedField]];
     newItems[index][name] = value;
-  
+
     if (name === 'appId') {
-      // Buscar la aplicación seleccionada y asignar appName y appVersion
+      // Actualizar appName, appVersion y opciones de flavourId
       const selectedApp = applicationOptions.find((app) => app.appId === value);
       if (selectedApp) {
-        newItems[index]['appName'] = selectedApp.appName; // Agregar el nombre de la aplicación
-        newItems[index]['appVersion'] = selectedApp.version; // Agregar la versión
-        newItems[index]['flavourIdOptions'] = selectedApp.supportedFlavours; // Actualizar las opciones de flavourId
+        newItems[index]['appName'] = selectedApp.appName;
+        newItems[index]['appVersion'] = selectedApp.version;
+        newItems[index]['flavourIdOptions'] = selectedApp.supportedFlavours;
       }
     }
-  
+
     setNst({ ...nst, [field]: { ...nst[field], [nestedField]: newItems } });
   };
 

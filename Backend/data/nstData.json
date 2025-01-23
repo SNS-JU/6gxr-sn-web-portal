@@ -142,35 +142,6 @@
     "status": "OK"
   },
   {
-    "id": 9,
-    "name": "Experiment Iota",
-    "trialId": "Trial-1009",
-    "node": "South",
-    "applications": [
-      {
-        "application": "App L",
-        "slice": "MDR-2"
-      },
-      {
-        "application": "App M",
-        "slice": "BCN-2"
-      }
-    ],
-    "gpsis": [
-      {
-        "gpsi": "GPSI 12",
-        "slice": "MDR-2"
-      },
-      {
-        "gpsi": "GPSI 13",
-        "slice": "BCN-2"
-      }
-    ],
-    "startDate": "17/11/2024 08:00 AM",
-    "endDate": "18/11/2024 08:00 AM",
-    "status": "OK"
-  },
-  {
     "id": 10,
     "name": "Experiment Kappa",
     "trialId": "Trial-1010",
