@@ -178,12 +178,12 @@ function NSTList() {
                   <td className="px-4 py-2">{nst.trialId}</td>
                   <td className="px-4 py-2">{nst.node}</td>
                   <td className="px-4 py-2">
-                    <button onClick={() => handleInfo(nst.applications, 'application')}>
+                    <button className="text-tertiary" onClick={() => handleInfo(nst.applications, 'application')}>
                       <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
                   <td className="px-4 py-2">
-                    <button onClick={() => handleInfo(nst.gpsis, 'gpsi')}>
+                    <button className="text-tertiary" onClick={() => handleInfo(nst.gpsis, 'gpsi')}>
                       <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
@@ -219,16 +219,18 @@ function NSTList() {
                   <td className="px-4 py-2">{nst.trialId}</td>
                   <td className="px-4 py-2">{nst.targetNode}</td>
                   <td className="px-4 py-2">
-                    <button onClick={() => handleInfo(nst.southNodeAdapterNetworkServiceTemplate.applications, 'application')}>
+                    <button className="text-tertiary" onClick={() => handleInfo(nst.southNodeAdapterNetworkServiceTemplate.applications, 'application')}>
                       <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
                   <td className="px-4 py-2">
-                    <button onClick={() => handleInfo(nst.southNodeAdapterNetworkServiceTemplate.subscriptions, 'gpsi')}>
+                    <button className="text-tertiary" onClick={() => handleInfo(nst.southNodeAdapterNetworkServiceTemplate.subscriptions, 'gpsi')}>
                       <InformationCircleIcon className="h-6 w-6" />
                     </button>
-                  </td>
+                  </td >
+                  <td className="px-4 py-2">
                     {nst.southNodeAdapterNetworkServiceTemplate.status || 'Draft'}
+                  </td > 
                   <td className="px-4 py-2">{renderActions(nst, true)}</td>
                 </tr>
               ))}
@@ -257,7 +259,7 @@ function NSTList() {
                 {modalContent.length > 0 ? (
                   <ul className="space-y-2">
                     {modalContent.map((item, index) => (
-                      <li key={index} className="bg-tertiary text-white p-4 rounded-md shadow-sm hover:bg-gray-200 transition">
+                      <li key={index} className="bg-tertiary text-white p-4 rounded-md shadow-sm hover:opacity-80 transition">
                         {item.appId && (
                           <>
                             <div>
