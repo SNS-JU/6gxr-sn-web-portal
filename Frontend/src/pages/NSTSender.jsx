@@ -87,14 +87,14 @@ function NSTSender({ nst, setShowTable, updateDraftNSTs }) {
       <div className="flex justify-center space-x-4 mt-4">
         <button
           onClick={sendNSTToAPI}
-          className="bg-black text-white font-bold py-2 px-4 rounded"
+          className="bg-tertiary text-white font-bold py-2 px-4 rounded"
           disabled={isLoading} // Deshabilitar botón si está cargando
         >
           {isLoading ? 'Sending...' : 'Send NST to API'}
         </button>
         <button
           onClick={handleBack}
-          className="bg-black text-white font-bold py-2 px-4 rounded"
+          className="bg-tertiary text-white font-bold py-2 px-4 rounded"
         >
           Back to List
         </button>
