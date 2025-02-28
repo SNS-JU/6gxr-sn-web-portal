@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { createExperiment } from '../services/snaService';
-import { getNSTs, saveNSTs } from '../utils/storageHelper';
 
-function NSTSender({ nst, setShowTable, updateDraftNSTs }) {
+function NSTSender({ nst, setShowTable }) {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleBack = () => {
-    setShowTable(true); // Volver a mostrar la tabla
+    setShowTable(true);
   };
 
   const renderJSON = (data) => {
@@ -20,27 +19,16 @@ function NSTSender({ nst, setShowTable, updateDraftNSTs }) {
   };
 
   const sendNSTToAPI = async () => {
-    if (!nst) return; // No hacer nada si no hay NST seleccionado
+    if (!nst) return;
 
-    setIsLoading(true); // Iniciar estado de carga
+    setIsLoading(true);
     try {
-      // Clonar el NST y actualizar su estado a "OK"
-      const nstToSend = {
-        ...nst,
-        southNodeAdapterNetworkServiceTemplate: {
-          ...nst.southNodeAdapterNetworkServiceTemplate,
-          status: 'OK',
-        },
-      };
-
-      // Enviar el NST a la API
-      const response = await createExperiment('yourSessionId', nstToSend); // Reemplaza 'yourSessionId' si es necesario
+      const response = await createExperiment('yourSessionId', nst);
 
       if (!response) {
         throw new Error('Failed to send NST');
       }
 
-      // Mostrar mensaje de éxito
       toast.success('NST sent successfully!', {
         position: 'top-center',
         autoClose: 3000,
@@ -50,15 +38,6 @@ function NSTSender({ nst, setShowTable, updateDraftNSTs }) {
         draggable: true,
       });
 
-      // Eliminar el NST del localStorage
-      const { draftNSTs } = getNSTs(); // Obtener todos los Draft NSTs
-      const updatedDraftNSTs = draftNSTs.filter((item) => item.id !== nst.id); // Filtrar el NST enviado
-      saveNSTs({ draftNSTs: updatedDraftNSTs }); // Guardar los NSTs actualizados en localStorage
-
-      // Actualizar el estado en el componente padre
-      updateDraftNSTs(updatedDraftNSTs);
-
-      // Volver a la lista de NSTs después de 3 segundos
       setTimeout(() => {
         setShowTable(true);
       }, 3000);
@@ -73,7 +52,7 @@ function NSTSender({ nst, setShowTable, updateDraftNSTs }) {
         draggable: true,
       });
     } finally {
-      setIsLoading(false); // Finalizar estado de carga
+      setIsLoading(false);
     }
   };
 
@@ -88,7 +67,7 @@ function NSTSender({ nst, setShowTable, updateDraftNSTs }) {
         <button
           onClick={sendNSTToAPI}
           className="bg-tertiary text-white font-bold py-2 px-4 rounded"
-          disabled={isLoading} // Deshabilitar botón si está cargando
+          disabled={isLoading}
         >
           {isLoading ? 'Sending...' : 'Send NST to API'}
         </button>

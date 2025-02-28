@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getGpsis, getApplications, getSlices, createExperiment } from '../services/snaService';
 import { getTrialIds } from '../services/uwpService';
-import { getNSTs, saveNSTs } from '../utils/storageHelper';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 
 function NSTForm() {
@@ -20,7 +19,7 @@ function NSTForm() {
     southNodeAdapterNetworkServiceTemplate: {
       applications: [{ appId: '', appVersion: '', tcSlice: '', flavourId: '', resourceConsumption: '' }],
       subscriptions: [{ tcSlice: '', gpsi: '' }],
-      status: 'Draft',
+      status: 'CREATED',
     },
   });
 
@@ -49,23 +48,9 @@ function NSTForm() {
     return `${day}/${month}/${year} ${hours}:${minutes} ${ampm}`;
   };
 
-  const validateForm = () => {
-    const { experimentName, southNodeAdapterNetworkServiceTemplate } = nst;
-    if (experimentName && southNodeAdapterNetworkServiceTemplate.applications.every(({ appId, tcSlice }) => appId && tcSlice) && southNodeAdapterNetworkServiceTemplate.subscriptions.every(({ gpsi, tcSlice }) => gpsi && tcSlice)) {
-      setFormValid(true);
-    } else {
-      setFormValid(false);
-    }
-  };
 
   useEffect(() => {
-    // Cargar datos de localStorage si estamos editando un NST
-    if (id) {
-      const { draftNSTs } = getNSTs();
-      const existingNST = draftNSTs.find((item) => item.id === id);
-      if (existingNST) setNst(existingNST);
-    }
-  
+     
     // Obtener opciones desde la API
     const fetchOptions = async () => {
       try {
@@ -98,6 +83,7 @@ function NSTForm() {
             setNst((prevNst) => ({
               ...prevNst,
               trialId: trial.trialId || '',
+              experimentName: prevNst.experimentName !== '' ? prevNst.experimentName : `Experiment-${trial.trialId}`,
               startTime: trial.startTime ? formatDate(new Date(trial.startTime)) : '',
               stopTime: trial.stopTime ? formatDate(new Date(trial.stopTime)) : '',
             }));
@@ -114,48 +100,33 @@ function NSTForm() {
 
 
 
-    // Validar el formulario
-    useEffect(() => {
-      const validateForm = () => {
-        const { experimentName, southNodeAdapterNetworkServiceTemplate } = nst;
-        const isValid =
-          experimentName &&
-          southNodeAdapterNetworkServiceTemplate.applications.every(({ appId, tcSlice }) => appId && tcSlice) &&
-          southNodeAdapterNetworkServiceTemplate.subscriptions.every(({ gpsi, tcSlice }) => gpsi && tcSlice);
-        setFormValid(isValid);
-      };
-  
-      validateForm();
-    }, [nst]);
+  useEffect(() => {
+    const validateForm = () => {
+      const { experimentName, southNodeAdapterNetworkServiceTemplate } = nst;
+      const isValid =
+        experimentName.trim() !== '' &&
+        southNodeAdapterNetworkServiceTemplate.applications.every(({ appId, tcSlice }) => appId && tcSlice) &&
+        southNodeAdapterNetworkServiceTemplate.subscriptions.every(({ gpsi, tcSlice }) => gpsi && tcSlice);
+      setFormValid(isValid);
+    };
+    validateForm();
+  }, [nst]);
 
-  // Guardar o actualizar un NST
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!formValid) {
-      alert('Please fill in all required fields.');
-      return;
-    }
-
-    const { draftNSTs } = getNSTs();
-    let updatedDraftNSTs;
-
-    if (id) {
-      // Editar un NST existente
-      updatedDraftNSTs = draftNSTs.map((item) => (item.id === id ? nst : item));
-    } else {
-      // Crear un nuevo NST
-      const newId = `nst-${Date.now()}`;
-      const newNST = { ...nst, id: newId };
-      updatedDraftNSTs = [...draftNSTs, newNST];
-    }
-
-    // Guardar en localStorage
-    saveNSTs({ draftNSTs: updatedDraftNSTs });
-
-    alert(id ? 'NST updated successfully!' : 'NST created successfully!');
-    navigate('/nst'); // Redirigir a la lista de NSTs
-  };
+    const handleSubmit = async (e) => {
+      e.preventDefault();
+      if (!formValid) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      try {
+        await createExperiment('yourSessionId', { ...nst, experimentName: nst.experimentName.trim() || 'Default Experiment' });
+        alert('NST created successfully!');
+        navigate('/nst');
+      } catch (error) {
+        console.error('Error creating NST:', error);
+        alert('Failed to create NST. Check the console for more details.');
+      }
+    };
 
   // Manejar cambios en los campos
   const handleChange = (e, index, field, nestedField) => {
@@ -210,7 +181,7 @@ function NSTForm() {
               name="experimentName"
               type="text"
               value={nst.experimentName}
-              onChange={(e) => setNst({ ...nst, experimentName: e.target.value })}
+              onChange={handleChange}
               className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
               placeholder="Enter Experiment Name"
               required
