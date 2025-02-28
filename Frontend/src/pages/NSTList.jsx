@@ -33,6 +33,25 @@ function NSTList() {
     };
     fetchNSTData();
   }, []);
+
+  const handleInfo = (details, type) => {
+    if (Array.isArray(details) && details.length > 0) {
+      const formattedDetails = type === 'application'
+        ? details.map((item) => ({
+            appId: item.appName ? `${item.appName}-${item.appVersion}` : item.appId || 'N/A',
+            tcSlice: item.tcSlice || 'N/A',
+            resourceConsumption: item.resourceConsumption || 'N/A',
+            flavourId: item.flavourId || 'N/A',
+          }))
+        : details.map((item) => ({
+            gpsi: item.gpsi ? `${item.gpsi} - ${item.tcSlice}` : 'N/A',
+          }));
+      setModalContent(formattedDetails);
+    } else {
+      setModalContent([{ message: 'No details available.' }]);
+    }
+    setIsModalOpen(true);
+  };
   
 
   const handleRun = async (experimentName) => {
@@ -112,12 +131,12 @@ function NSTList() {
                   <td className="px-4 py-2">{experiment.experimentName}</td>
                   <td className="px-4 py-2">{experiment.node}</td>
                   <td className="px-4 py-2">
-                    <button className="text-tertiary" onClick={() => setModalContent(experiment.applications) || setIsModalOpen(true)}>
+                  <button className="text-tertiary" onClick={() => handleInfo(experiment.applications, 'application')}>
                       <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
                   <td className="px-4 py-2">
-                    <button className="text-tertiary" onClick={() => setModalContent(experiment.gpsis) || setIsModalOpen(true)}>
+                  <button className="text-tertiary" onClick={() => handleInfo(experiment.gpsis, 'gpsi')}>
                       <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
@@ -152,6 +171,7 @@ function NSTList() {
               <ul className="space-y-2">
                 {modalContent.map((item, index) => (
                   <li key={index} className="bg-tertiary text-white p-4 rounded-md shadow-sm hover:opacity-80 transition">
+                    {item.gpsi && <div><strong>{item.gpsi}</strong></div>}
                     {item.appId && <div><strong>Application Name:</strong> {item.appId}</div>}
                     {item.tcSlice && <div><strong>Slice:</strong> {item.tcSlice}</div>}
                     {item.resourceConsumption && <div><strong>Resource:</strong> {item.resourceConsumption}</div>}
