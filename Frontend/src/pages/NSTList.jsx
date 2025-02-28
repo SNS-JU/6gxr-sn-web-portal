@@ -88,9 +88,14 @@ function NSTList() {
   const renderActions = (experiment) => (
     <div className="flex justify-center items-center space-x-4">
       {experiment.status === 'CREATED' && (
-        <button className="text-green-500" title="Run Experiment" onClick={() => handleRun(experiment.experimentName)}>
-          <PlayIcon className="h-6 w-6" />
-        </button>
+        <>
+          <button className="text-green-500" title="Run Experiment" onClick={() => handleRun(experiment.experimentName)}>
+            <PlayIcon className="h-6 w-6" />
+          </button>
+          <button className="text-red-500" title="Delete Experiment" onClick={() => handleDelete(experiment.experimentName)}>
+          <TrashIcon className="h-5 w-5" />
+          </button>
+        </>
       )}
       {(experiment.status === 'LAUNCH_SUCCESS' || experiment.status === 'LAUNCH_FAILED') && (
         <button className="text-yellow-500" title="Terminate Experiment" onClick={() => handleTerminate(experiment.experimentName)}>
