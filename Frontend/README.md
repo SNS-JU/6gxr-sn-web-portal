@@ -8,6 +8,9 @@
 
 - **Consortium:** European consortium focusing on the development of next-generation XR services and infrastructures. [More info](https://6g-xr.eu/consortium/)
 
+<div align="center">
+<img style="border-radius: 5px;" width="430" src="./src/assets/project-info.png"> <br>
+</div>
 
 # :dart: Objective 
 The project aims to develop a multisite Research Infrastructure (RI) to validate various 6G use cases, focusing on innovative XR applications, edge computing, and beyond 5G technologies. It also targets advancements in holographics, digital twins, and immersive XR/VR applications.
