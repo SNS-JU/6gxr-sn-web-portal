@@ -3,14 +3,14 @@
 </div>
 
 # :busts_in_silhouette: Leading company and participants
-> NOTE: Fill in with information about the project participants and the type of project (Hazitek/European/...).
-- **Leader:** 
-- **Subcontracted:** 
-- **Project type:** 
+
+- **Project type:** European Research Project focused on 6G technologies and XR innovations. [More info](https://6g-xr.eu/about-6g-xr/)
+
+- **Consortium:** European consortium focusing on the development of next-generation XR services and infrastructures. [More info](https://6g-xr.eu/consortium/)
+
 
 # :dart: Objective 
-> NOTE: Fill in with information about the main goal of the project in a few lines.
-
+The project aims to develop a multisite Research Infrastructure (RI) to validate various 6G use cases, focusing on innovative XR applications, edge computing, and beyond 5G technologies. It also targets advancements in holographics, digital twins, and immersive XR/VR applications.
 # 📚 Documentation
 > NOTE: Fill in with information or links referring to the project. Usually, these will be links to the BOX folder generated during the project.
 
