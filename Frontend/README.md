@@ -9,7 +9,7 @@
 - **Consortium:** European consortium focusing on the development of next-generation XR services and infrastructures. [More info](https://6g-xr.eu/consortium/)
 
 <div align="center">
-<img style="border-radius: 5px;" width="430" src="./src/assets/project-info.png"> <br>
+<img style="border-radius: 5px;" width="550" src="./src/assets/project-info.png"> <br>
 </div>
 
 # :dart: Objective 
