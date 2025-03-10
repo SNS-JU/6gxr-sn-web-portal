@@ -19,7 +19,8 @@
  * This service makes HTTP requests using the Fetch API.
  */
 
-const BASE_URL = "http://localhost:3001/south-node-adapter/v3"; // Actual SNA server URL
+// const SNA_BASE_URL = "http://localhost:3001/south-node-adapter/v3"; // Actual SNA server URL
+   const SNA_BASE_URL = import.meta.env.VITE_SNA_BASE_URL;
 
 /**
  * Retrieve all applications
@@ -114,7 +115,7 @@ export async function terminateExperiment(sessionId, experimentName) {
  * @returns {Promise<any>} API response
  */
 async function fetchData(endpoint, sessionId) {
-  const url = `${BASE_URL}${endpoint}`;
+  const url = `${SNA_BASE_URL}${endpoint}`;
   const params = new URLSearchParams({ sessionId });
 
   try {
@@ -138,7 +139,7 @@ async function fetchData(endpoint, sessionId) {
  * @returns {Promise<any>} API response
  */
 async function sendData(endpoint, sessionId, method, data = null) {
-  const url = `${BASE_URL}${endpoint}`;
+  const url = `${SNA_BASE_URL}${endpoint}`;
   const params = new URLSearchParams({ sessionId });
 
   try {

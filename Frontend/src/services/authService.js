@@ -18,8 +18,9 @@
  */
 
 
-// const BASE_URL = "http://10.15.125.12:8080";
-const BASE_URL = "http://localhost:3001/south-node-adapter/v3"  // Mockoon endpoint with 3.1.0 swagger data
+// const SNA_BASE_URL = "http://10.15.125.12:8080";
+// const SNA_BASE_URL = "http://localhost:3001/south-node-adapter/v3"  // Mockoon endpoint with 3.1.0 swagger data
+   const SNA_BASE_URL = import.meta.env.VITE_SNA_BASE_URL;
 
 /**
  * Register a new user
@@ -29,7 +30,7 @@ const BASE_URL = "http://localhost:3001/south-node-adapter/v3"  // Mockoon endpo
  * @returns {Promise<Response>} Response object
  */
 export async function register(user, password, appProviderId) {
-  const url = `${BASE_URL}/register`;
+  const url = `${SNA_BASE_URL}/register`;
   const params = new URLSearchParams({ user, password, appProviderId });
 
   try {
@@ -61,7 +62,7 @@ export async function register(user, password, appProviderId) {
  * @returns {Promise<Response>} Response object
  */
 export async function deregister(user, password, appProviderId) {
-  const url = `${BASE_URL}/register`;
+  const url = `${SNA_BASE_URL}/register`;
   const params = new URLSearchParams({ user, password, appProviderId });
 
   const response = await fetch(`${url}?${params}`, {
@@ -85,7 +86,7 @@ export async function deregister(user, password, appProviderId) {
  * @returns {Promise<string>} Session ID
  */
 export async function login(user, password) {
-  const url = `${BASE_URL}/login`;
+  const url = `${SNA_BASE_URL}/login`;
   const params = new URLSearchParams({ user, password });
 
   const response = await fetch(`${url}?${params}`, {
@@ -109,7 +110,7 @@ export async function login(user, password) {
  * @returns {Promise<Response>} Response object
  */
 export async function logout(sessionId) {
-  const url = `${BASE_URL}/login`;
+  const url = `${SNA_BASE_URL}/login`;
   const params = new URLSearchParams({ sessionId });
 
   const response = await fetch(`${url}?${params}`, {

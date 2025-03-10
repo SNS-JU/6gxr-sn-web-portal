@@ -13,8 +13,9 @@
  * This service makes HTTP requests using the Fetch API.
  */
 
-// const BASE_URL = " http://193.166.32.46/"; // Actual UWP server URL
-const BASE_URL = "http://localhost:3002/unified-web-portal"; // Mock or development endpoint
+// const UWP_BASE_URL = " http://193.166.32.46/"; // Actual UWP server URL
+// const UWP_BASE_URL = "http://localhost:3002/unified-web-portal"; // Mock or development endpoint
+   const UWP_BASE_URL = import.meta.env.VITE_UWP_BASE_URL;
 
 /**
  * Retrieve all Trial IDs
@@ -22,7 +23,7 @@ const BASE_URL = "http://localhost:3002/unified-web-portal"; // Mock or developm
  * @returns {Promise<Array>} List of Trial IDs
  */
 export async function getTrialIds(sessionId) {
-  const url = `${BASE_URL}/trial`;
+  const url = `${UWP_BASE_URL}/trial`;
   const params = new URLSearchParams({ sessionId });
 
   try {
