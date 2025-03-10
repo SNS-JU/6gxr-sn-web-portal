@@ -19,8 +19,8 @@ The project aims to develop a multisite Research Infrastructure (RI) to validate
 
 # :art: Visuals UI/UX
 <div align="center">
-<img style="border-radius: 5px;" width="450" src="./src/assets/6g-xr-ui-1.png">
-<img style="border-radius: 5px;" width="450" src="./src/assets/6g-xr-ui-2.png"> <br>
+<img style="border-radius: 5px;" width="550" src="./src/assets/6g-xr-ui-1.png">
+<img style="border-radius: 5px;" width="550" src="./src/assets/6g-xr-ui-2.png"> <br>
 </div>
 
 # :grey_exclamation: Requirements
@@ -60,7 +60,10 @@ Technology stack used in the project.
 - [x] Tailwind CSS 
 
 # ‎‍:thumbsup: Contributions
-> NOTE: Fill in with information about the people involved in the project. Name + Surname + contact email.
+People involved in the project:
+
+- 👨‍💻 Iker Burguera (<iburguera@vicomtech.org>)
+- 👨‍💻 Roberto Viola (<rviola@vicomtech.org>)
 
 # :shield: License
 GPLv3
