@@ -15,11 +15,14 @@
 
 # :dart: Objective 
 The project aims to develop a multisite Research Infrastructure (RI) to validate various 6G use cases, focusing on innovative XR applications, edge computing, and beyond 5G technologies. It also targets advancements in holographics, digital twins, and immersive XR/VR applications.
+
 # 📚 Documentation
-> NOTE: Fill in with information or links referring to the project. Usually, these will be links to the BOX folder generated during the project.
+The South Web Portal is a key component of the 6G-XR Trial Controller, designed to facilitate and automate the deployment of XR-related experiments within the South Node testbed. This platform enables researchers and developers to efficiently manage network slices, monitor system performance, and integrate innovative XR enablers in Beyond 5G (B5G) and 6G environments.
 
 # :thinking: How will it be done?
-> NOTE: Fill in with information about how the project will be carried out.
+The South Web Portal is designed to streamline the deployment and management of XR-related experiments in the South Node testbed. It enables Network Slice Template (NST) creation, trial execution automation, and performance monitoring for Beyond 5G (B5G) and 6G environments.
+
+This platform provides a unified and automated interface for configuring and orchestrating XR services, ensuring seamless integration with 3GPP, O-RAN, and disruptive network enablers. By enabling dynamic network slicing and real-time adjustments, it enhances experiment reproducibility, efficiency, and scalability for XR research and innovation.
 
 # :art: Visuals UI/UX
 <div align="center">
