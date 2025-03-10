@@ -36,6 +36,18 @@ This platform provides a unified and automated interface for configuring and orc
 - [x] React 18.3.1
 
 # :rocket: Deployment
+Before building the project, create and configure a .env file based on .env.example:
+```bash
+cp .env.example .env
+```
+
+Fill in your API URLs:
+```bash
+VITE_SNA_BASE_URL=http://your-sna-url.com/south-node-adapter/api/v1
+VITE_UWP_BASE_URL=http://your-uwp-url.com/uwp-adapter/api/v1
+```
+
+⚠️ Note: .env is not uploaded (included in .gitignore).
 
 To deploy the project, first build it:
 
