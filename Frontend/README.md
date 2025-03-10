@@ -1,5 +1,6 @@
 <div align="center">
 <img style="border-radius: 5px;" width="430" src="https://www.vicomtech.org/dist/img/logo.svg"> <br>
+<img style="border-radius: 5px;" width="230" src="./src/assets/6g-xr-logo.webp"> <br>
 </div>
 
 # :busts_in_silhouette: Leading company and participants
