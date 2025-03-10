@@ -19,8 +19,8 @@ The project aims to develop a multisite Research Infrastructure (RI) to validate
 
 # :art: Visuals UI/UX
 <div align="center">
-<img style="border-radius: 5px;" width="400" src="./src/assets/6g-xr-ui-1.png"> <br>
-<img style="border-radius: 5px;" width="400" src="./src/assets/6g-xr-ui-2.png"> <br>
+<img style="border-radius: 5px;" width="450" src="./src/assets/6g-xr-ui-1.png">
+<img style="border-radius: 5px;" width="450" src="./src/assets/6g-xr-ui-2.png"> <br>
 </div>
 
 # :grey_exclamation: Requirements
