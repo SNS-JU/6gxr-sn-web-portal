@@ -23,7 +23,7 @@
  * @returns {Promise<Array>} List of Trial IDs
  */
 export async function getTrialIds(sessionId) {
-  const url = `${UWP_BASE_URL}/trial`;
+  const url = `${UWP_BASE_URL}/trials`;
   const params = new URLSearchParams({ sessionId });
 
   try {
