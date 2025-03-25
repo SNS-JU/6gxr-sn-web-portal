@@ -15,7 +15,7 @@ function Sidebar() {
       {/* Menú de navegación */}
       <nav className="flex-grow p-4 space-y-2">
         {/* Dashboard */}
-        <Link to="/" className={`block p-2 rounded-md font-bold text-lg ${location.pathname === '/' ? 'bg-gray-700' : ''}`}>
+        <Link to="/dashboard" className={`block p-2 rounded-md font-bold text-lg ${location.pathname === '/' ? 'bg-gray-700' : ''}`}>
           Dashboard
         </Link>
 
