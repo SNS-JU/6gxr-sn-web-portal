@@ -150,7 +150,7 @@ function NSTList() {
             </thead>
             <tbody>
               {experiments.map((experiment, index) => (
-                <tr key={experiment.id} className="border-b text-center">
+                <tr key={experiment.experimentName} className="border-b text-center">
                   <td className="px-4 py-2">{index + 1}</td>
                   <td className="px-4 py-2">{experiment.experimentName}</td>
                   <td className="px-4 py-2">{experiment.node}</td>
