@@ -14,7 +14,7 @@ function Login() {
   useEffect(() => {
     const trialID = searchParams.get("trial"); // Extract "trial" from params
     if (trialID) {
-      localStorage.setItem("trialID", trialID); // Save on localStorage
+      localStorage.setItem("trialId", trialID); // Save on localStorage
       console.log("Trial ID guardado:", trialID);
     }
   }, [searchParams]);
