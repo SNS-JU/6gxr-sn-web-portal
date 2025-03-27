@@ -3,10 +3,12 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getGpsis, getApplications, getSlices, createExperiment } from '../services/snaService';
 import { getTrialIds } from '../services/uwpService';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
+import Cookies from 'js-cookie';
 
 function NSTForm() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const sessionId =  Cookies.get("sessionId");
   
   const [nst, setNst] = useState({
     trialId: '',
@@ -54,8 +56,6 @@ function NSTForm() {
     // Obtener opciones desde la API
     const fetchOptions = async () => {
       try {
-        const sessionId = 'yourSessionId'; // Sustituir por el sessionId real
-  
         // Obtener GPSIs
         const gpsis = await getGpsis(sessionId);
         setGpsiOptions(gpsis);
@@ -124,7 +124,7 @@ function NSTForm() {
         return;
       }
       try {
-        await createExperiment('yourSessionId', { ...nst, experimentName: nst.experimentName.trim() || 'Default Experiment' });
+        await createExperiment(sessionId, { ...nst, experimentName: nst.experimentName.trim() || 'Default Experiment' });
         alert('NST created successfully!');
         navigate('/nst');
       } catch (error) {

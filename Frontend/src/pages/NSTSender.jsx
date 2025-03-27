@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { createExperiment } from '../services/snaService';
+import Cookies from 'js-cookie';
 
 function NSTSender({ nst, setShowTable }) {
   const [isLoading, setIsLoading] = useState(false);
+  const sessionId =  Cookies.get("sessionId");
 
   const handleBack = () => {
     setShowTable(true);
@@ -23,7 +25,7 @@ function NSTSender({ nst, setShowTable }) {
 
     setIsLoading(true);
     try {
-      const response = await createExperiment('yourSessionId', nst);
+      const response = await createExperiment(sessionId, nst);
 
       if (!response) {
         throw new Error('Failed to send NST');

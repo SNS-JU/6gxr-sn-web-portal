@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PencilIcon, TrashIcon, PaperAirplaneIcon, PlayIcon, StopIcon, XCircleIcon, InformationCircleIcon } from '@heroicons/react/24/solid';
 import NSTSender from './NSTSender';
 import { getExperiments, terminateExperiment, runExperiment, deleteExperiment } from '../services/snaService';
+import Cookies from 'js-cookie';
 
 function NSTList() {
   const [experiments, setExperiments] = useState([]);
@@ -10,12 +11,13 @@ function NSTList() {
   const [modalContent, setModalContent] = useState([]);
   const [selectedNST, setSelectedNST] = useState(null);
   const [showTable, setShowTable] = useState(true);
+  const sessionId =  Cookies.get("sessionId");
 
   // Obtener datos de la API (Deployed NSTs)
   useEffect(() => {
     const fetchNSTData = async () => {
       try {
-        const experimentsData = await getExperiments();
+        const experimentsData = await getExperiments(sessionId);
         const formattedExperiments = experimentsData.map((experiment) => ({
           id: experiment.id || '',
           experimentName: experiment.experimentName || `Experiment-${experiment.trialId}`,
@@ -56,7 +58,7 @@ function NSTList() {
 
   const handleRun = async (experimentName) => {
     try {
-      await runExperiment('yourSessionId', experimentName);
+      await runExperiment(sessionId, experimentName);
       alert('NST started successfully.');
     } catch (error) {
       console.error('Error running NST:', error);
@@ -66,7 +68,7 @@ function NSTList() {
 
   const handleDelete = async (experimentName) => {
     try {
-      await deleteExperiment('yourSessionId', experimentName);
+      await deleteExperiment(sessionId, experimentName);
       setExperiments((prevExperiments) => prevExperiments.filter((exp) => exp.experimentName !== experimentName));
       alert('Experiment deleted successfully.');
     } catch (error) {
@@ -77,7 +79,7 @@ function NSTList() {
 
   const handleTerminate = async (experimentName) => {
     try {
-      await terminateExperiment('yourSessionId', experimentName);
+      await terminateExperiment(sessionId, experimentName);
       alert('NST terminated successfully.');
     } catch (error) {
       console.error('Error terminating NST:', error);
