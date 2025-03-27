@@ -3,10 +3,12 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getGpsis, getApplications, getSlices, createExperiment } from '../services/snaService';
 import { getTrialIds } from '../services/uwpService';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
+import Cookies from 'js-cookie';
 
 function NSTForm() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const sessionId =  Cookies.get("sessionId");
   
   const [nst, setNst] = useState({
     trialId: '',
@@ -54,8 +56,6 @@ function NSTForm() {
     // Obtener opciones desde la API
     const fetchOptions = async () => {
       try {
-        const sessionId = 'yourSessionId'; // Sustituir por el sessionId real
-  
         // Obtener GPSIs
         const gpsis = await getGpsis(sessionId);
         setGpsiOptions(gpsis);
@@ -77,13 +77,18 @@ function NSTForm() {
   
         // Solo obtener trialId, startTime y stopTime si no se está editando
         if (!id) {
-          const trials = await getTrialIds(sessionId);
+          const trialId = localStorage.getItem("trialId");
+          console.log(`trialID en localstorage: ${JSON.stringify(trialId)}`)
+          const trials = await getTrialIds(trialId);
+          console.log(`Datos de trials: ${JSON.stringify(trials)}`)
           if (trials && trials.length > 0) {
             const trial = trials[0]; // Tomar el primer objeto del array
             setNst((prevNst) => ({
               ...prevNst,
               trialId: trial.trialId || '',
-              experimentName: prevNst.experimentName !== '' ? prevNst.experimentName : `Experiment-${trial.trialId}`,
+              experimentName: prevNst.experimentName && prevNst.experimentName !== `Experiment-${prevNst.trialId}`
+              ? prevNst.experimentName
+              : `Experiment-${trial.trialId}`,
               startTime: trial.startTime ? formatDate(new Date(trial.startTime)) : '',
               stopTime: trial.stopTime ? formatDate(new Date(trial.stopTime)) : '',
             }));
@@ -119,7 +124,7 @@ function NSTForm() {
         return;
       }
       try {
-        await createExperiment('yourSessionId', { ...nst, experimentName: nst.experimentName.trim() || 'Default Experiment' });
+        await createExperiment(sessionId, { ...nst, experimentName: nst.experimentName.trim() || 'Default Experiment' });
         alert('NST created successfully!');
         navigate('/nst');
       } catch (error) {
@@ -131,9 +136,23 @@ function NSTForm() {
   // Manejar cambios en los campos
   const handleChange = (e, index, field, nestedField) => {
     const { name, value } = e.target;
+  
+    // Si se está cambiando experimentName, actualizar directamente en nst
+    if (name === 'experimentName') {
+      setNst((prevNst) => ({
+        ...prevNst,
+        experimentName: value,
+      }));
+      return;
+    }
+  
+    // Si field o nestedField no están definidos, evitar errores
+    if (!field || !nestedField) return;
+  
+    // Manejar cambios en los campos anidados
     const newItems = [...nst[field][nestedField]];
     newItems[index][name] = value;
-
+  
     if (name === 'appId') {
       // Actualizar appName, appVersion y opciones de flavourId
       const selectedApp = applicationOptions.find((app) => app.appId === value);
@@ -143,9 +162,13 @@ function NSTForm() {
         newItems[index]['flavourIdOptions'] = selectedApp.supportedFlavours;
       }
     }
-
-    setNst({ ...nst, [field]: { ...nst[field], [nestedField]: newItems } });
+  
+    setNst((prevNst) => ({
+      ...prevNst,
+      [field]: { ...prevNst[field], [nestedField]: newItems },
+    }));
   };
+  
 
   const addSlice = (field, nestedField) => {
     if (nst[field][nestedField].length < 8) {

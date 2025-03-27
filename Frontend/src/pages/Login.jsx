@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import logo6G from '../assets/6g-xr-logo.png';
 import authService from '../services/authService'; // Import the authService
+import Cookies from 'js-cookie';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -9,13 +10,24 @@ function Login() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false); // Loading state
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams(); // Obtener parámetros de la URL
+
+  useEffect(() => {
+    const trialID = searchParams.get("trial"); // Extract "trial" from params
+    if (trialID) {
+      localStorage.setItem("trialId", trialID); // Save on localStorage
+      console.log("Trial ID guardado:", trialID);
+    }
+  }, [searchParams]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setIsLoading(true); // Start loading
     try {
       // Call the login function from authService
-      const sessionId = await authService.login(email, password);
+      const session = await authService.login(email, password);
+      const sessionId = session.sessionId;
++     Cookies.set("sessionId", sessionId, { expires: 1 });
 
       // Save sessionId (optional, depending on your app's needs)
       console.log('Session ID:', sessionId);

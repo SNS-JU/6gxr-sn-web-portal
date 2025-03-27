@@ -18,28 +18,28 @@
    const UWP_BASE_URL = import.meta.env.VITE_UWP_BASE_URL;
 
 /**
- * Retrieve all Trial IDs
- * @param {string} sessionId - The session ID for authentication
- * @returns {Promise<Array>} List of Trial IDs
+ * Retrieve Trial IDs or a specific Trial by its number
+ * @param {string} [trialNumber] - The trial number to fetch (optional)
+ * @returns {Promise<Array|Object>} List of Trial IDs or a single Trial object
  */
-export async function getTrialIds(sessionId) {
-  const url = `${UWP_BASE_URL}/trial`;
-  const params = new URLSearchParams({ sessionId });
+export async function getTrialIds(trialNumber) {
+  const url = trialNumber ? `${UWP_BASE_URL}/trials/${trialNumber}` : `${UWP_BASE_URL}/trials`;
 
   try {
-    const response = await fetch(`${url}?${params}`);
+    const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`Failed to fetch Trial IDs: ${response.statusText}`);
+      throw new Error(`Failed to fetch trials: ${response.statusText}`);
     }
 
     const trialIds = await response.json();
+    console.log(`Response: ${trialIds}`)
     return trialIds;
   } catch (error) {
-    console.error("Error fetching Trial IDs:", error);
+    console.error("Error fetching trials:", error);
     throw error;
   }
 }
 
 export default {
-  getTrialIds,
+  getTrialIds
 };
