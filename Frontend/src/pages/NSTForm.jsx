@@ -15,7 +15,7 @@ function NSTForm() {
     experimentName: '',
     startTime: '',
     stopTime: '',
-    targetNode: 'South',
+    targetNode: 'SOUTH',
     targetFacility: 'UNUSED',
     northNodeAdapterNetworkServiceTemplate: {},
     southNodeAdapterNetworkServiceTemplate: {
