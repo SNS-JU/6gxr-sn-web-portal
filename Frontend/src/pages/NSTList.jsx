@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PencilIcon, TrashIcon, PaperAirplaneIcon, PlayIcon, StopIcon, XCircleIcon, InformationCircleIcon } from '@heroicons/react/24/solid';
+import { PencilIcon, TrashIcon, PaperAirplaneIcon, PlayIcon, StopIcon, XCircleIcon, InformationCircleIcon, LinkIcon } from '@heroicons/react/24/solid';
 import NSTSender from './NSTSender';
 import { getExperiments, terminateExperiment, runExperiment, deleteExperiment } from '../services/snaService';
 import Cookies from 'js-cookie';
@@ -86,6 +86,30 @@ function NSTList() {
       alert('Failed to terminate NST.');
     }
   };
+  
+  const handleOpenGrafana = (startDate, endDate) => {
+    const parseToISO = (input) => {
+      const [datePart, timePart, meridiem] = input.split(" ");
+      const [day, month, year] = datePart.split("/");
+      let [hour, minute] = timePart.split(":").map(Number);
+  
+      if (meridiem === "PM" && hour !== 12) hour += 12;
+      if (meridiem === "AM" && hour === 12) hour = 0;
+  
+      const iso = new Date(`${year}-${month}-${day}T${String(hour).padStart(2, '0')}:${minute}:00Z`);
+      return iso.toISOString();
+    };
+  
+    const baseUrl = "https://grafana.sdwn.mwi.i2cat.net/d/eba26b3e-66bf-46bb-8b11-49ae6b1694f2/qosium";
+  
+    const startISO = parseToISO(startDate);
+    const endISO = parseToISO(endDate);
+  
+    const url = `${baseUrl}?from=${startISO}&to=${endISO}`;
+    console.log(`URL: ${url}`);
+    window.open(url, "_blank");
+  };
+  
 
 
   const renderActions = (experiment) => (
@@ -118,6 +142,9 @@ function NSTList() {
           </button>
           <button className="text-blue-500" title="Delete Experiment" onClick={() => handleDelete(experiment.experimentName)}>
             <TrashIcon className="h-5 w-5" />
+          </button>
+          <button className="text-purple-500" title="Open Grafana" onClick={() => handleOpenGrafana(experiment.startDate, experiment.endDate)}>
+            <LinkIcon className="h-5 w-5" />
           </button>
         </>
       )}
