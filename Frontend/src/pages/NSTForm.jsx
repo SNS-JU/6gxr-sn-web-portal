@@ -79,20 +79,18 @@ function NSTForm() {
         if (!id) {
           const trialId = localStorage.getItem("trialId");
           console.log(`trialID en localstorage: ${JSON.stringify(trialId)}`)
-          const trials = await getTrialIds(trialId);
-          console.log(`Datos de trials: ${JSON.stringify(trials)}`)
-          if (trials && trials.length > 0) {
-            const trial = trials[0]; // Tomar el primer objeto del array
-            setNst((prevNst) => ({
-              ...prevNst,
-              trialId: trial.trialId || '',
-              experimentName: prevNst.experimentName && prevNst.experimentName !== `Experiment-${prevNst.trialId}`
-              ? prevNst.experimentName
-              : `Experiment-${trial.trialId}`,
-              startTime: trial.startTime ? formatDate(new Date(trial.startTime)) : '',
-              stopTime: trial.stopTime ? formatDate(new Date(trial.stopTime)) : '',
-            }));
-          }
+
+          const trial = await getTrialIds(trialId);
+          console.log(`Datos de trials: ${JSON.stringify(trial)}`)		  
+          setNst((prevNst) => ({
+            ...prevNst,
+            trialId: trial.trial_id || '',
+            experimentName: prevNst.experimentName && prevNst.experimentName !== `Experiment-${prevNst.trialId}`
+            ? prevNst.experimentName
+            : `Experiment-${trial.trial_id}`,
+            startTime: trial.start_date ? formatDate(new Date(trial.start_date)) : '',
+            stopTime: trial.end_date ? formatDate(new Date(trial.end_date)) : '',
+          }));
         }
       } catch (error) {
         console.error('Error fetching options:', error);
