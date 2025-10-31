@@ -1,9 +1,22 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logo6G from '../assets/6g-xr-logo-white.png';
+import Cookies from 'js-cookie';
+import { deleteSession } from '../services/snaService';
 
 function Sidebar() {
   const location = useLocation(); // Para destacar la ruta activa
+  
+  const handleLogout = async (e) => {
+    const sessionId =  Cookies.get("sessionId");
+	
+	try {
+      await deleteSession(sessionId);
+    } catch (error) {
+      console.error('Error in logout:', error);
+      alert('Failed to logout. Check the console for more details.');
+    }
+  };
 
   return (
     <div className="w-64 h-screen bg-gradient-to-r from-[#594974] to-[#88526F] text-white flex flex-col">
@@ -47,6 +60,7 @@ function Sidebar() {
         <Link
           to="/login"
           className="block p-2 text-center text-tertiary font-bold text-lg bg-white rounded-md"
+		  onClick={handleLogout}
         >
           Logout
         </Link>

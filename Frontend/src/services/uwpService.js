@@ -23,7 +23,7 @@
  * @returns {Promise<Array|Object>} List of Trial IDs or a single Trial object
  */
 export async function getTrialIds(trialNumber) {
-  const url = trialNumber ? `${UWP_BASE_URL}/trials/${trialNumber}` : `${UWP_BASE_URL}/trials`;
+  const url = trialNumber ? `${UWP_BASE_URL}/trials/${trialNumber}/` : `${UWP_BASE_URL}/trials`;
 
   try {
     const response = await fetch(url);

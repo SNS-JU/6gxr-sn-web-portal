@@ -4,6 +4,8 @@ import { PencilIcon, TrashIcon, PaperAirplaneIcon, PlayIcon, StopIcon, XCircleIc
 import NSTSender from './NSTSender';
 import { getExperiments, terminateExperiment, runExperiment, deleteExperiment } from '../services/snaService';
 import Cookies from 'js-cookie';
+import { ToastContainer, toast, Bounce } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function NSTList() {
   const [experiments, setExperiments] = useState([]);
@@ -13,26 +15,29 @@ function NSTList() {
   const [showTable, setShowTable] = useState(true);
   const sessionId =  Cookies.get("sessionId");
 
+  const fetchNSTData = async () => {
+    try {
+      const experimentsData = await getExperiments(sessionId);
+      const formattedExperiments = experimentsData.map((experiment) => ({
+        id: experiment.id || '',
+        experimentName: experiment.experimentName || `Experiment-${experiment.trialId}`,
+        node: experiment.targetNode || '',
+        applications: experiment.southNodeAdapterNetworkServiceTemplate?.applications || [],
+        gpsis: experiment.southNodeAdapterNetworkServiceTemplate?.subscriptions || [],
+        startDate: experiment.startTime || '',
+        endDate: experiment.stopTime || '',
+        status: experiment.southNodeAdapterNetworkServiceTemplate?.status || 'CREATED',
+		qosiumMonitoring : experiment.qosiumMonitoring
+      }));
+      setExperiments(formattedExperiments);
+    } catch (error) {
+      console.error('Error fetching NST data:', error);
+      notify(false, 'Fetching NST data failed.', error);
+    }
+  };
+
   // Obtener datos de la API (Deployed NSTs)
   useEffect(() => {
-    const fetchNSTData = async () => {
-      try {
-        const experimentsData = await getExperiments(sessionId);
-        const formattedExperiments = experimentsData.map((experiment) => ({
-          id: experiment.id || '',
-          experimentName: experiment.experimentName || `Experiment-${experiment.trialId}`,
-          node: experiment.targetNode || '',
-          applications: experiment.southNodeAdapterNetworkServiceTemplate?.applications || [],
-          gpsis: experiment.southNodeAdapterNetworkServiceTemplate?.subscriptions || [],
-          startDate: experiment.startTime || '',
-          endDate: experiment.stopTime || '',
-          status: experiment.southNodeAdapterNetworkServiceTemplate?.status || 'CREATED',
-        }));
-        setExperiments(formattedExperiments);
-      } catch (error) {
-        console.error('Error fetching NST data:', error);
-      }
-    };
     fetchNSTData();
   }, []);
 
@@ -58,11 +63,17 @@ function NSTList() {
 
   const handleRun = async (experimentName) => {
     try {
-      await runExperiment(sessionId, experimentName);
-      alert('NST started successfully.');
+      const response = await runExperiment(sessionId, experimentName);
+      notify(true, 'NST started successfully.');
     } catch (error) {
       console.error('Error running NST:', error);
-      alert('Failed to start NST. Check the console for more details.');
+
+      if (error.status === 423) {
+		notify(false, 'Another experiment is currently being monitored. Only one experiment is allowed to be run at the same time in Qosium.', error);
+	  }
+      else {
+        notify(false, 'Failed to start NST.', error);
+      }
     }
   };
 
@@ -70,22 +81,64 @@ function NSTList() {
     try {
       await deleteExperiment(sessionId, experimentName);
       setExperiments((prevExperiments) => prevExperiments.filter((exp) => exp.experimentName !== experimentName));
-      alert('Experiment deleted successfully.');
+	    notify(true, 'Experiment deleted successfully');
     } catch (error) {
+		
+      if (error.status === 423) {
+		notify(false, 'Another experiment is currently being monitored. Only one experiment is allowed to be run at the same time in Qosium.', error);
+	  }
+      else {
+        notify(false, 'Failed to start NST.', error);
+      }
+		
       console.error('Error deleting experiment:', error);
-      alert('Failed to delete experiment.');
+      notify(false, 'Failed to delete experiment.', error);
     }
   };
 
   const handleTerminate = async (experimentName) => {
     try {
       await terminateExperiment(sessionId, experimentName);
-      alert('NST terminated successfully.');
+      notify(true, 'NST terminated successfully.');
     } catch (error) {
       console.error('Error terminating NST:', error);
-      alert('Failed to terminate NST.');
+      notify(false, 'Failed to terminate NST.', error);
     }
   };
+  
+  function notify(isSuccessful, message, error) {
+    if (isSuccessful) {
+      toast.success(message, {
+        position: "bottom-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+	    transition: Bounce});
+    } else {
+      toast.error(
+        <div>
+          <p>{message}</p>
+          <a href="#" onClick={(e) => {
+            e.preventDefault();
+            alert(error);
+          }}>View Details</a>
+        </div>, {
+        position: "bottom-right",
+        autoClose: false,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+	    transition: Bounce});
+    }
+    fetchNSTData();
+  }
   
   const handleOpenGrafana = (startDate, endDate) => {
     const parseToISO = (input) => {
@@ -100,7 +153,7 @@ function NSTList() {
       return iso.toISOString();
     };
   
-    const baseUrl = "https://grafana.sdwn.mwi.i2cat.net/d/eba26b3e-66bf-46bb-8b11-49ae6b1694f2/qosium";
+    const baseUrl = "http://193.166.32.46:4040/grafana/login";
   
     const startISO = parseToISO(startDate);
     const endISO = parseToISO(endDate);
@@ -130,9 +183,14 @@ function NSTList() {
         </button>
       )}
       {experiment.status === 'LAUNCH_FAILED' && (
-        <button className="text-blue-500" title="Delete Experiment" onClick={() => handleDelete(experiment.experimentName)}>
-          <TrashIcon className="h-5 w-5" />
-        </button>
+        <>
+          <button className="text-green-500" title="Run Experiment" onClick={() => handleRun(experiment.experimentName)}>
+            <PlayIcon className="h-6 w-6" />
+          </button>
+          <button className="text-blue-500" title="Delete Experiment" onClick={() => handleDelete(experiment.experimentName)}>
+            <TrashIcon className="h-5 w-5" />
+          </button>
+        </>
       )}
       
       {experiment.status === 'TERMINATE_SUCCESS' && (
@@ -184,12 +242,12 @@ function NSTList() {
                   <td className="px-4 py-2">{experiment.experimentName}</td>
                   <td className="px-4 py-2">{experiment.node}</td>
                   <td className="px-4 py-2">
-                  <button className="text-tertiary" onClick={() => handleInfo(experiment.applications, 'application')}>
+                    <button className="text-tertiary" onClick={() => handleInfo(experiment.applications, 'application')}>
                       <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
                   <td className="px-4 py-2">
-                  <button className="text-tertiary" onClick={() => handleInfo(experiment.gpsis, 'gpsi')}>
+                    <button className="text-tertiary" onClick={() => handleInfo(experiment.gpsis, 'gpsi')}>
                       <InformationCircleIcon className="h-6 w-6" />
                     </button>
                   </td>
@@ -202,12 +260,12 @@ function NSTList() {
             </tbody>
           </table>
           <div className="mt-4 w-full">
-                <Link to="/nst/create" className="btn w-full text-lg bg-tertiary hover:bg-secondary text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
-                  Create new NST
-                </Link>
+            <Link to="/nst/create" className="btn w-full text-lg bg-tertiary hover:bg-secondary text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+              Create new NST
+            </Link>
           </div>
         </>
-        ) : (
+      ) : (
         <NSTSender nst={selectedNST} setShowTable={setShowTable} />
       )}
 
@@ -238,6 +296,19 @@ function NSTList() {
           </div>
         </div>
       )}
+
+    <ToastContainer
+      position="top-right"
+      autoClose={9000}
+      hideProgressBar={false}
+      newestOnTop={false}
+      closeOnClick={false}
+      rtl={false}
+      pauseOnFocusLoss
+      draggable
+      pauseOnHover
+      theme="light"
+      transition={Bounce}/>
     </div>
   );
 }

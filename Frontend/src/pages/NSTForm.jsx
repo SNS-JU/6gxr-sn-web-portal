@@ -4,6 +4,8 @@ import { getGpsis, getApplications, getSlices, createExperiment } from '../servi
 import { getTrialIds } from '../services/uwpService';
 import { PlusCircleIcon, MinusCircleIcon } from '@heroicons/react/24/solid';
 import Cookies from 'js-cookie';
+import { ToastContainer, toast, Bounce } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function NSTForm() {
   const { id } = useParams();
@@ -17,12 +19,12 @@ function NSTForm() {
     stopTime: '',
     targetNode: 'SOUTH',
     targetFacility: 'UNUSED',
-    northNodeAdapterNetworkServiceTemplate: {},
     southNodeAdapterNetworkServiceTemplate: {
       applications: [{ appId: '', appVersion: '', tcSlice: '', flavourId: '', resourceConsumption: '' }],
       subscriptions: [{ tcSlice: '', gpsi: '' }],
       status: 'CREATED',
     },
+	qosiumMonitoring : false
   });
 
   const [trialOptions, setTrialOptions] = useState([]);
@@ -107,9 +109,7 @@ function NSTForm() {
     const validateForm = () => {
       const { experimentName, southNodeAdapterNetworkServiceTemplate } = nst;
       const isValid =
-        experimentName.trim() !== '' &&
-        southNodeAdapterNetworkServiceTemplate.applications.every(({ appId, tcSlice }) => appId && tcSlice) &&
-        southNodeAdapterNetworkServiceTemplate.subscriptions.every(({ gpsi, tcSlice }) => gpsi && tcSlice);
+        experimentName.trim() !== '';
       setFormValid(isValid);
     };
     validateForm();
@@ -118,18 +118,44 @@ function NSTForm() {
     const handleSubmit = async (e) => {
       e.preventDefault();
       if (!formValid) {
-        alert('Please fill in all required fields.');
+        notify(false, 'Please fill in all required fields.');
         return;
       }
       try {
         await createExperiment(sessionId, { ...nst, experimentName: nst.experimentName.trim() || 'Default Experiment' });
-        alert('NST created successfully!');
+        notify(true, 'NST created successfully!');
         navigate('/nst');
       } catch (error) {
         console.error('Error creating NST:', error);
-        alert('Failed to create NST. Check the console for more details.');
+        notify(false, 'Failed to create NST. Check the console for more details.');
       }
     };
+
+  function notify(isSuccessful, message) {
+    if (isSuccessful) {
+      toast.success(message, {
+        position: "bottom-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+	    transition: Bounce});
+    } else {
+      toast.error(message, {
+        position: "bottom-right",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "light",
+	    transition: Bounce});
+    }
+  }
 
   // Manejar cambios en los campos
   const handleChange = (e, index, field, nestedField) => {
@@ -167,6 +193,20 @@ function NSTForm() {
     }));
   };
   
+  // Manejar cambios en los checkboxes
+  const handleCheck = (e, index, field, nestedField) => {
+    const { name, checked } = e.target;
+	
+	//Si se está cambiando el valor que indica si la monitrización de Qosium se utiliza
+	if (name === 'qosiumMonitoring') {
+      setNst((prevNst) => ({
+        ...prevNst,
+        qosiumMonitoring: checked,
+      }));
+      return;
+    }
+  }
+  
 
   const addSlice = (field, nestedField) => {
     if (nst[field][nestedField].length < 8) {
@@ -181,7 +221,7 @@ function NSTForm() {
   };
 
   const removeSlice = (index, field, nestedField) => {
-    if (nst[field][nestedField].length > 1) {
+    if (nst[field][nestedField].length > 0) {
       const newItems = nst[field][nestedField].filter((_, idx) => idx !== index);
       setNst({ ...nst, [field]: { ...nst[field], [nestedField]: newItems } });
     }
@@ -327,7 +367,7 @@ function NSTForm() {
                       onChange={(e) => handleChange(e, index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
                       className="shadow-sm border rounded w-full py-2 px-3 text-gray-700 focus:ring focus:ring-indigo-200"
                     >
-                      <option value="" disabled>Select flavour</option>
+                      <option value="" disabled>Select flavour only if apply</option>
                       {(item.flavourIdOptions || []).map((option, idx) => (
                         <option key={idx} value={option}>
                           {option}
@@ -342,7 +382,7 @@ function NSTForm() {
                   <button
                     type="button"
                     onClick={() => removeSlice(index, 'southNodeAdapterNetworkServiceTemplate', 'applications')}
-                    className={index === 0 ? 'invisible' : 'text-red-500'}
+                    className={'text-red-500'}
                   >
                     <MinusCircleIcon className="w-6 h-6" />
                   </button>
@@ -413,7 +453,6 @@ function NSTForm() {
 
               {/* Invisible or Visible Remove Button */}
               <div className="flex justify-end">
-                {index > 0 ? (
                   <button
                     type="button"
                     onClick={() => removeSlice(index, 'southNodeAdapterNetworkServiceTemplate', 'subscriptions')}
@@ -421,12 +460,6 @@ function NSTForm() {
                   >
                     <MinusCircleIcon className="w-6 h-6" />
                   </button>
-                ) : (
-                  // Invisible button for alignment purposes
-                  <button type="button" className="w-6 h-6 opacity-0 pointer-events-none">
-                    <MinusCircleIcon />
-                  </button>
-                )}
               </div>
             </div>
           </li>
@@ -443,6 +476,21 @@ function NSTForm() {
             Add more
           </button>
         </div>
+	
+    <div className="divider mt-12"><b>Qosium monitoring</b></div>	
+		
+		<div className="items-center space-x-2">
+            <input
+			  id="qosiumMonitoring"
+              name="qosiumMonitoring"
+              type="checkbox"
+			  checked={nst.qosiumMonitoring}
+              onChange={handleCheck}
+			  className="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring focus:ring-indigo-200"/>
+            <label htmlFor="qosiumMonitoring" className="mt-12">
+              Qosium monitoring
+            </label>
+        </div>
 
         <div className="mt-6 flex justify-center">
           <button
@@ -454,6 +502,19 @@ function NSTForm() {
           </button>
         </div>
       </form>
+
+    <ToastContainer
+      position="top-right"
+      autoClose={9000}
+      hideProgressBar={false}
+      newestOnTop={false}
+      closeOnClick={false}
+      rtl={false}
+      pauseOnFocusLoss
+      draggable
+      pauseOnHover
+      theme="light"
+      transition={Bounce}/>
     </div>
   );
 }

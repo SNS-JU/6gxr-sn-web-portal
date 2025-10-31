@@ -108,6 +108,10 @@ export async function terminateExperiment(sessionId, experimentName) {
   return sendData(`/experiment/terminate/${experimentName}`, sessionId, "DELETE");
 }
 
+export async function deleteSession(sessionId) {
+  return sendData(`/login`, sessionId, "DELETE");
+}
+
 /**
  * Helper function to fetch data from the API
  * @param {string} endpoint - API endpoint
@@ -120,8 +124,17 @@ async function fetchData(endpoint, sessionId) {
 
   try {
     const response = await fetch(`${url}?${params}`);
+    
     if (!response.ok) {
-      throw new Error(`Failed to fetch ${endpoint}: ${response.statusText}`);
+	    if (response.status === 401) {
+        console.error("Unauthorized access - redirecting to login...");
+        deleteSession(sessionId);
+        window.location.href = "/login";
+        return;
+      }
+      else {
+        throw new FetchError("REST API call failed", "GET", endpoint, response.status, await response.text());
+      }
     }
     return await response.json();
   } catch (error) {
@@ -150,12 +163,41 @@ async function sendData(endpoint, sessionId, method, data = null) {
     });
 
     if (!response.ok) {
-      throw new Error(`Failed to ${method} ${endpoint}: ${response.statusText}`);
+	    if (response.status === 401) {
+        console.error("Unauthorized access - redirecting to login...");
+        deleteSession(sessionId);
+        window.location.href = "/login";
+        return;
+      }
+	    else {
+        throw new FetchError("REST API call failed", method, endpoint, response.status, await response.text());
+	    }
     }
-    return await response.json();
+	
+	const contentType = response.headers.get("Content-Type");
+    
+	if (contentType && contentType.includes("application/json")) {
+      return await response.json();
+    } else {
+      return null;
+    }
   } catch (error) {
     console.error(`Error in ${method} ${endpoint}:`, error);
     throw error;
+  }
+}
+
+class FetchError extends Error {
+  constructor(message, method, endpoint, status, responseBody) {
+    super(message);
+    this.method = method;
+    this.endpoint = endpoint;
+    this.status = status;
+    this.responseBody = responseBody;
+  }
+
+  toString() {
+    return `${this.method} ${this.endpoint}\nResponse: ${this.responseBody}`;
   }
 }
 
